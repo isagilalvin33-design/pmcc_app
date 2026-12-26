@@ -1,0 +1,9 @@
+Add your preferred PMCC home carousel photos to this folder using these exact names:
+- hero_1.jpg
+- hero_2.jpg
+- hero_3.jpg
+
+Recommended: high-quality landscape photos (16:9 or 4:3), with the preacher/person
+positioned toward the right side so the text on the left remains readable.
+The carousel changes automatically every 5 seconds and also supports swiping and
+manual dot navigation. You can replace these files any time and rebuild the app.
