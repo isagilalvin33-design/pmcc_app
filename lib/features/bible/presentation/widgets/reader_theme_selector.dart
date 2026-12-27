@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../providers/bible_providers.dart';
 
 class ReaderThemeSelector extends ConsumerWidget {
@@ -16,10 +17,10 @@ class ReaderThemeSelector extends ConsumerWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.sheetRadius,
         border: Border.all(
           color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-          width: 1.5,
+          width: 1,
         ),
       ),
       child: Column(
@@ -62,17 +63,17 @@ class ReaderThemeSelector extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     decoration: BoxDecoration(
                       color: PMCCColors.cleanWhite,
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: PMCCCorners.cardRadius,
                       border: Border.all(
-                        color: themeMode == 'light' ? PMCCColors.deepAubergine : PMCCColors.borderLight,
-                        width: themeMode == 'light' ? 2.5 : 1.5,
+                        color: themeMode == 'light' ? PMCCColors.brandPurple : PMCCColors.borderLight,
+                        width: themeMode == 'light' ? 2 : 1,
                       ),
                     ),
                     child: const Column(
                       children: [
-                        Icon(Icons.wb_sunny_outlined, color: PMCCColors.deepAubergine, size: 20),
+                        Icon(Icons.wb_sunny_outlined, color: PMCCColors.brandPurple, size: 20),
                         SizedBox(height: 4),
-                        Text('Light', style: TextStyle(color: PMCCColors.deepAubergine, fontWeight: FontWeight.bold, fontSize: 13)),
+                        Text('Light', style: TextStyle(color: PMCCColors.brandPurple, fontWeight: FontWeight.bold, fontSize: 13)),
                       ],
                     ),
                   ),
@@ -90,10 +91,10 @@ class ReaderThemeSelector extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFBF0D9),
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: PMCCCorners.cardRadius,
                       border: Border.all(
                         color: themeMode == 'sepia' ? const Color(0xFF5F4B32) : const Color(0xFFD4C4A8),
-                        width: themeMode == 'sepia' ? 2.5 : 1.5,
+                        width: themeMode == 'sepia' ? 2 : 1,
                       ),
                     ),
                     child: const Column(
@@ -118,10 +119,10 @@ class ReaderThemeSelector extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     decoration: BoxDecoration(
                       color: PMCCColors.darkBackground,
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: PMCCCorners.cardRadius,
                       border: Border.all(
-                        color: themeMode == 'dark' ? PMCCColors.warmGold : PMCCColors.softLavender,
-                        width: themeMode == 'dark' ? 2.5 : 1.5,
+                        color: themeMode == 'dark' ? PMCCColors.warmGold : PMCCColors.borderDark,
+                        width: themeMode == 'dark' ? 2 : 1,
                       ),
                     ),
                     child: const Column(
@@ -148,7 +149,7 @@ class ReaderThemeSelector extends ConsumerWidget {
               ),
               Text(
                 '${fontSize.toInt()} pt',
-                style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine),
+                style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
               ),
             ],
           ),
@@ -162,7 +163,7 @@ class ReaderThemeSelector extends ConsumerWidget {
                   min: 14.0,
                   max: 28.0,
                   divisions: 7,
-                  activeColor: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                  activeColor: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                   onChanged: (value) {
                     ref.read(readerFontSizeProvider.notifier).state = value;
                   },

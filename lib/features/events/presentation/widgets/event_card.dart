@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../../../shared/widgets/pmcc_image_mockup.dart';
 import '../../domain/models/event_model.dart';
 
@@ -41,7 +42,7 @@ class EventCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.cardRadius,
         border: Border.all(
           color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
           width: 1.5,
@@ -66,7 +67,7 @@ class EventCard extends StatelessWidget {
               title: event.title,
               category: event.category,
               icon: Icons.event_rounded,
-              borderRadius: BorderRadius.zero,
+              borderRadius: PMCCCorners.cardRadius,
             ),
 
           // Event Header Row with Date Badge
@@ -79,13 +80,13 @@ class EventCard extends StatelessWidget {
                 Container(
                   width: 58,
                   height: 62,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
                       colors: [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     ),
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.buttonRadius,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -123,7 +124,7 @@ class EventCard extends StatelessWidget {
                           color: isDark
                               ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
                               : PMCCColors.royalMagenta.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.badgeRadius,
                         ),
                         child: Text(
                           event.category.toUpperCase(),
@@ -224,8 +225,8 @@ class EventCard extends StatelessWidget {
                       width: 1.5,
                     ),
                     foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: PMCCCorners.buttonRadius,
                     ),
                   ),
                   icon: Icon(

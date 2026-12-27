@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
+import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
 import 'providers/notification_providers.dart';
 
@@ -30,7 +31,7 @@ class NotificationsScreen extends ConsumerWidget {
                 },
                 style: TextButton.styleFrom(
                   foregroundColor: PMCCColors.warmGold,
-                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                  shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                 ),
                 icon: const Icon(Icons.done_all_rounded, size: 18, color: PMCCColors.warmGold),
                 label: const Text('Mark all as read', style: TextStyle(color: PMCCColors.warmGold, fontWeight: FontWeight.bold)),
@@ -56,7 +57,7 @@ class NotificationsScreen extends ConsumerWidget {
                     selectedColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
                     checkmarkColor: PMCCColors.cleanWhite,
                     backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.paleLavender,
-                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    shape: RoundedRectangleBorder(borderRadius: PMCCCorners.badgeRadius),
                     side: BorderSide(
                       color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
                       width: 1.5,
@@ -93,7 +94,7 @@ class NotificationsScreen extends ConsumerWidget {
                                 : (isDark ? PMCCColors.darkBackground : PMCCColors.softLavender.withValues(alpha: 0.5)),
                             clipBehavior: Clip.antiAlias,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.zero,
+                              borderRadius: PMCCCorners.cardRadius,
                               side: BorderSide(
                                 color: item.isRead
                                     ? (isDark ? PMCCColors.borderDark : PMCCColors.borderLight)

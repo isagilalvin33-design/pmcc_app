@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../../prayer/presentation/providers/prayer_providers.dart';
 import '../providers/home_providers.dart';
 
@@ -23,18 +24,18 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.cardRadius,
         border: Border.all(
-          color: Colors.transparent,
-          width: 0,
+          color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+          width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: PMCCColors.deepAubergine.withValues(alpha: isDark ? 0.3 : 0.05),
-            blurRadius: 12,
+            color: PMCCColors.deepAubergine.withValues(alpha: isDark ? 0.2 : 0.04),
+            blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
@@ -48,14 +49,12 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: isDark
-                      ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
-                      : PMCCColors.royalMagenta.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.zero,
+                  color: PMCCColors.brandPurple.withValues(alpha: 0.12),
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.groups_rounded,
-                  color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
+                  color: PMCCColors.brandPurple,
                   size: 22,
                 ),
               ),
@@ -63,13 +62,13 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'OUR COMMUNITY',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.1,
-                      color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
+                      color: PMCCColors.brandPurple,
                     ),
                   ),
                   Text(
@@ -90,25 +89,21 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender,
-              borderRadius: BorderRadius.zero,
-              border: Border.all(
-                color: Colors.transparent,
-                width: 0,
-              ),
+              borderRadius: PMCCCorners.buttonRadius,
             ),
             child: Row(
               children: [
                 Expanded(
                   child: InkWell(
                     onTap: () => setState(() => _selectedTabIndex = 0),
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.buttonRadius,
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 9),
                       decoration: BoxDecoration(
                         color: _selectedTabIndex == 0
-                            ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
+                            ? PMCCColors.brandPurple
                             : Colors.transparent,
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.buttonRadius,
                       ),
                       child: Text(
                         'Upcoming Events',
@@ -127,14 +122,14 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                 Expanded(
                   child: InkWell(
                     onTap: () => setState(() => _selectedTabIndex = 1),
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.buttonRadius,
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 9),
                       decoration: BoxDecoration(
                         color: _selectedTabIndex == 1
-                            ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
+                            ? PMCCColors.brandPurple
                             : Colors.transparent,
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.buttonRadius,
                       ),
                       child: Text(
                         'Miracle Testimonies',
@@ -153,14 +148,14 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                 Expanded(
                   child: InkWell(
                     onTap: () => setState(() => _selectedTabIndex = 2),
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.buttonRadius,
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 9),
                       decoration: BoxDecoration(
                         color: _selectedTabIndex == 2
-                            ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
+                            ? PMCCColors.brandPurple
                             : Colors.transparent,
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.buttonRadius,
                       ),
                       child: Text(
                         'Prayer Wall',
@@ -193,11 +188,11 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                 return Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: isDark ? PMCCColors.darkBackground : PMCCColors.softLavender.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.zero,
+                    color: isDark ? PMCCColors.darkSurface : PMCCColors.lightBackground,
+                    borderRadius: PMCCCorners.cardRadius,
                     border: Border.all(
-                      color: Colors.transparent,
-                      width: 0,
+                      color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                      width: 1,
                     ),
                   ),
                   child: Row(
@@ -205,9 +200,9 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                       // Date Badge
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        decoration: const BoxDecoration(
-                          color: PMCCColors.deepAubergine,
-                          borderRadius: BorderRadius.zero,
+                        decoration: BoxDecoration(
+                          color: PMCCColors.brandPurple,
+                          borderRadius: PMCCCorners.badgeRadius,
                         ),
                         child: Column(
                           children: [
@@ -246,13 +241,13 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                             const SizedBox(height: 4),
                             Row(
                               children: [
-                                Icon(Icons.access_time_rounded, size: 14, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                                const Icon(Icons.access_time_rounded, size: 14, color: PMCCColors.brandPurple),
                                 const SizedBox(width: 4),
                                 Text(
                                   event.time,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 12,
-                                    color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
+                                    color: PMCCColors.brandPurple,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -261,7 +256,7 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                             const SizedBox(height: 2),
                             Row(
                               children: [
-                                Icon(Icons.location_on_outlined, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta),
+                                Icon(Icons.location_on_outlined, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
                                 const SizedBox(width: 4),
                                 Expanded(
                                   child: Text(
@@ -294,11 +289,11 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                 return Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: isDark ? PMCCColors.darkBackground : PMCCColors.softLavender.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.zero,
+                    color: isDark ? PMCCColors.darkSurface : PMCCColors.lightBackground,
+                    borderRadius: PMCCCorners.cardRadius,
                     border: Border.all(
-                      color: Colors.transparent,
-                      width: 0,
+                      color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                      width: 1,
                     ),
                   ),
                   child: Column(
@@ -309,9 +304,9 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                         children: [
                           Text(
                             item.author,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                              color: PMCCColors.brandPurple,
                               fontSize: 14,
                             ),
                           ),
@@ -359,13 +354,13 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                 return Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: isDark ? PMCCColors.darkBackground : PMCCColors.softLavender.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.zero,
+                    color: isDark ? PMCCColors.darkSurface : PMCCColors.lightBackground,
+                    borderRadius: PMCCCorners.cardRadius,
                     border: Border.all(
                       color: pr.hasUserPrayed
-                          ? PMCCColors.royalMagenta
-                          : Colors.transparent,
-                      width: 1.0,
+                          ? PMCCColors.brandPurple
+                          : (isDark ? PMCCColors.borderDark : PMCCColors.borderLight),
+                      width: 1,
                     ),
                   ),
                   child: Column(
@@ -376,26 +371,24 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                         children: [
                           Text(
                             pr.authorName,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                              color: PMCCColors.brandPurple,
                               fontSize: 13,
                             ),
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: isDark
-                                  ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
-                                  : PMCCColors.royalMagenta.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.zero,
+                              color: PMCCColors.brandPurple.withValues(alpha: 0.12),
+                              borderRadius: PMCCCorners.badgeRadius,
                             ),
                             child: Text(
                               pr.category,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
-                                color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta,
+                                color: PMCCColors.brandPurple,
                               ),
                             ),
                           ),
@@ -407,7 +400,7 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                         style: TextStyle(
                           fontSize: 12.5,
                           height: 1.35,
-                          color: isDark ? PMCCColors.textOnDark : PMCCColors.textBody,
+                          color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textBody,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -419,20 +412,18 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                           },
                           style: OutlinedButton.styleFrom(
                             backgroundColor: pr.hasUserPrayed
-                                ? PMCCColors.royalMagenta
+                                ? PMCCColors.brandPurple
                                 : Colors.transparent,
                             foregroundColor: pr.hasUserPrayed
                                 ? PMCCColors.cleanWhite
-                                : (isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta),
+                                : PMCCColors.brandPurple,
                             side: BorderSide(
-                              color: pr.hasUserPrayed
-                                  ? PMCCColors.royalMagenta
-                                  : PMCCColors.royalMagenta.withValues(alpha: 0.3),
-                              width: 1.5,
+                              color: PMCCColors.brandPurple,
+                              width: 1,
                             ),
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                            shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.zero,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: PMCCCorners.buttonRadius,
                             ),
                           ),
                           icon: Icon(
@@ -440,7 +431,7 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                             size: 16,
                             color: pr.hasUserPrayed
                                 ? PMCCColors.cleanWhite
-                                : (isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta),
+                                : PMCCColors.brandPurple,
                           ),
                           label: Text(
                             pr.hasUserPrayed
@@ -451,7 +442,7 @@ class _EventsAndTestimoniesSectionState extends ConsumerState<EventsAndTestimoni
                               fontWeight: FontWeight.bold,
                               color: pr.hasUserPrayed
                                   ? PMCCColors.cleanWhite
-                                  : (isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta),
+                                  : PMCCColors.brandPurple,
                             ),
                           ),
                         ),

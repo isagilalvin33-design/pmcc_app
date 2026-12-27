@@ -1,28 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/pmcc_colors.dart';
 import '../../../../core/theme/pmcc_theme.dart';
-import '../../../giving/presentation/giving_screen.dart';
+import '../../../navigation/main_shell.dart';
 
-class AnnouncementsAndGivingCard extends StatelessWidget {
+class AnnouncementsAndGivingCard extends ConsumerWidget {
   const AnnouncementsAndGivingCard({super.key});
 
-  void _openGivingScreen(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const GivingScreen()),
-    );
+  void _openGivingScreen(BuildContext context, WidgetRef ref) {
+    ref.read(activeTabProvider.notifier).state = 3;
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   void _showAnnouncementModal(BuildContext context, String title, String date, String details) {
     showModalBottomSheet(
       context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: PMCCCorners.sheetRadius,
       ),
       builder: (context) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return Container(
-          color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+          decoration: BoxDecoration(
+            color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+            borderRadius: PMCCCorners.sheetRadius,
+          ),
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -33,16 +35,16 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: PMCCColors.warmGold.withValues(alpha: 0.2),
+                      color: PMCCColors.brandPurple.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.campaign_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine, size: 24),
+                    child: Icon(Icons.campaign_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple, size: 24),
                   ),
                   const SizedBox(width: 12),
-                  Text(
+                  const Text(
                     'OFFICIAL ANNOUNCEMENT',
                     style: TextStyle(
-                      color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
+                      color: PMCCColors.brandPurple,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.1,
@@ -55,14 +57,14 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                 title,
                 style: PMCCTypography.inspirational(
                   fontSize: 20,
-                  color: isDark ? PMCCColors.textOnDark : PMCCColors.textPrimary,
+                  color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
+              const Text(
                 'October 15 - 20, 2025 | International Cathedral',
                 style: TextStyle(
-                  color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta,
+                  color: PMCCColors.brandPurple,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),
@@ -73,7 +75,7 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.5,
-                  color: isDark ? PMCCColors.textSubtleDark : PMCCColors.textBody,
+                  color: isDark ? PMCCColors.textDarkSecondary : PMCCColors.textBody,
                 ),
               ),
               const SizedBox(height: 24),
@@ -81,10 +83,10 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                    backgroundColor: PMCCColors.brandPurple,
                     foregroundColor: PMCCColors.cleanWhite,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                   ),
                   onPressed: () => Navigator.pop(context),
                   child: const Text('Close', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -98,7 +100,7 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
@@ -112,15 +114,14 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
               gradient: LinearGradient(
                 colors: isDark
                     ? [PMCCColors.deepAubergine, PMCCColors.darkCard]
-                    : [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
+                    : [PMCCColors.brandPurple, PMCCColors.royalMagenta],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.zero,
-              border: Border.all(color: Colors.transparent, width: 0),
+              borderRadius: PMCCCorners.cardRadius,
               boxShadow: [
                 BoxShadow(
-                  color: PMCCColors.royalMagenta.withValues(alpha: 0.25),
+                  color: PMCCColors.brandPurple.withValues(alpha: 0.2),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -153,9 +154,9 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: PMCCColors.warmGold,
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.badgeRadius,
                       ),
                       child: const Text(
                         'IMPORTANT',
@@ -170,7 +171,7 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Annual 4th Watch World Convention 2025',
+                  'Annual World Convention 2025',
                   style: TextStyle(
                     color: PMCCColors.cleanWhite,
                     fontSize: 16,
@@ -179,7 +180,7 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Gathering of all watchmen and saints worldwide for divine empowerment and spiritual revival.',
+                  'Gathering of all saints worldwide for divine empowerment and spiritual revival.',
                   style: TextStyle(
                     color: PMCCColors.softLavender,
                     fontSize: 12.5,
@@ -191,13 +192,13 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: () => _showAnnouncementModal(
                       context,
-                      'Annual 4th Watch World Convention 2025',
+                      'Annual World Convention 2025',
                       'October 15 - 20, 2025 | International Cathedral',
                       'Registration is now open for delegates, pastors, and church members. Join workshops, night vigils, and international choir celebrations under the anointed leadership of Apostle Arsenio T. Ferriol.',
                     ),
                     style: TextButton.styleFrom(
                       foregroundColor: PMCCColors.warmGold,
-                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                     ),
                     icon: const Icon(Icons.arrow_forward_rounded, size: 16, color: PMCCColors.warmGold),
                     label: const Text(
@@ -219,15 +220,14 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
               gradient: LinearGradient(
                 colors: isDark
                     ? [PMCCColors.deepAubergine, PMCCColors.darkSurface]
-                    : [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
+                    : [PMCCColors.brandPurple, PMCCColors.royalMagenta],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.zero,
-              border: Border.all(color: Colors.transparent, width: 0),
+              borderRadius: PMCCCorners.cardRadius,
               boxShadow: [
                 BoxShadow(
-                  color: PMCCColors.deepAubergine.withValues(alpha: 0.3),
+                  color: PMCCColors.brandPurple.withValues(alpha: 0.25),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -262,7 +262,7 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.badgeRadius,
                       ),
                       child: const Text(
                         'SECURE PORTAL',
@@ -309,15 +309,15 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
-                    onPressed: () => _openGivingScreen(context),
+                    onPressed: () => _openGivingScreen(context, ref),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: PMCCColors.warmGold,
                       foregroundColor: PMCCColors.deepAubergine,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.zero,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: PMCCCorners.buttonRadius,
                       ),
-                      elevation: 3,
+                      elevation: 2,
                     ),
                     icon: const Icon(Icons.card_giftcard_rounded, size: 20, color: PMCCColors.deepAubergine),
                     label: const Text(
@@ -343,7 +343,7 @@ class AnnouncementsAndGivingCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.25),
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.badgeRadius,
         border: Border.all(color: PMCCColors.warmGold.withValues(alpha: 0.6)),
       ),
       child: Text(

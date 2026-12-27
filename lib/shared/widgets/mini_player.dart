@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/pmcc_colors.dart';
+import '../../core/theme/pmcc_theme.dart';
 import '../../features/radio/presentation/providers/radio_providers.dart';
 import '../../features/radio/presentation/web_radio_screen.dart';
 
@@ -23,7 +24,7 @@ class MiniPlayerWidget extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: PMCCColors.deepAubergine,
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.cardRadius,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.35),
@@ -39,7 +40,7 @@ class MiniPlayerWidget extends ConsumerWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.zero,
+          borderRadius: PMCCCorners.cardRadius,
           onTap: () {
             Navigator.push(
               context,

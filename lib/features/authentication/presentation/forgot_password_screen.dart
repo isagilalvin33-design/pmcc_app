@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
+import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
 import 'providers/auth_providers.dart';
 
@@ -78,7 +79,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: PMCCColors.deepAubergine,
                         foregroundColor: PMCCColors.cleanWhite,
-                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                        shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                       ),
                       child: const Text('Back to Sign In'),
                     ),
@@ -106,11 +107,11 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           labelText: 'Email Address',
-                          prefixIcon: Icon(Icons.email_outlined, color: PMCCColors.royalMagenta),
+                          prefixIcon: const Icon(Icons.email_outlined, color: PMCCColors.royalMagenta),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.zero,
+                            borderRadius: PMCCCorners.inputRadius,
                           ),
                         ),
                         validator: (val) {
@@ -130,8 +131,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           backgroundColor: PMCCColors.deepAubergine,
                           foregroundColor: PMCCColors.cleanWhite,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: PMCCCorners.buttonRadius,
                           ),
                         ),
                         child: _isLoading

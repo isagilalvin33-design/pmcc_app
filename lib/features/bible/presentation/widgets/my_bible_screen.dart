@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../../../shared/widgets/pmcc_app_background.dart';
 import '../../data/bible_database_helper.dart';
 import '../providers/bible_providers.dart';
@@ -58,13 +59,13 @@ class _MyBibleScreenState extends ConsumerState<MyBibleScreen>
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: const Color(0xEE240A3C),
-          title: const Text('My Bible Study', style: TextStyle(fontWeight: FontWeight.bold, color: PMCCColors.cleanWhite)),
+          backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
+          title: Text('My Bible Study', style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary)),
           bottom: TabBar(
             controller: _tabController,
-            indicatorColor: PMCCColors.warmGold,
-            labelColor: PMCCColors.warmGold,
-            unselectedLabelColor: PMCCColors.softLavender,
+            indicatorColor: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+            labelColor: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+            unselectedLabelColor: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold),
             tabs: const [
               Tab(text: 'Bookmarks'),
@@ -90,15 +91,15 @@ class _MyBibleScreenState extends ConsumerState<MyBibleScreen>
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         tileColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.cardRadius,
                           side: BorderSide(
                             color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                            width: 1.5,
+                            width: 1,
                           ),
                         ),
                         title: Text(
                           '${item.bookName} ${item.chapter}:${item.verse}',
-                          style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine),
+                          style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
                         ),
                         subtitle: Text(
                           '"${item.verseText}"',
@@ -131,16 +132,16 @@ class _MyBibleScreenState extends ConsumerState<MyBibleScreen>
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         tileColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.cardRadius,
                           side: BorderSide(
                             color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                            width: 1.5,
+                            width: 1,
                           ),
                         ),
                         leading: CircleAvatar(backgroundColor: Color(colorVal), radius: 12),
                         title: Text(
                           '${item.bookName} ${item.chapter}:${item.verse}',
-                          style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine),
+                          style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
                         ),
                         subtitle: Text(
                           '"${item.verseText}"',
@@ -172,15 +173,15 @@ class _MyBibleScreenState extends ConsumerState<MyBibleScreen>
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         tileColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.cardRadius,
                           side: BorderSide(
                             color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                            width: 1.5,
+                            width: 1,
                           ),
                         ),
                         title: Text(
                           '${item.bookName} ${item.chapter}:${item.verse}',
-                          style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine),
+                          style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
                         ),
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,13 +223,13 @@ class _MyBibleScreenState extends ConsumerState<MyBibleScreen>
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                         tileColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.cardRadius,
                           side: BorderSide(
                             color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                            width: 1.5,
+                            width: 1,
                           ),
                         ),
-                        leading: Icon(Icons.history_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                        leading: Icon(Icons.history_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
                         title: Text(
                           '${item.bookName} Chapter ${item.chapter}',
                           style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),

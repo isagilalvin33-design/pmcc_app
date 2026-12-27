@@ -214,7 +214,10 @@ class PMCCTheme {
         backgroundColor: PMCCColors.deepAubergine,
         elevation: 16,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.only(
+            topRight: Radius.circular(20),
+            bottomRight: Radius.circular(20),
+          ),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -414,7 +417,10 @@ class PMCCTheme {
         backgroundColor: PMCCColors.deepAubergine,
         elevation: 16,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.only(
+            topRight: Radius.circular(20),
+            bottomRight: Radius.circular(20),
+          ),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(

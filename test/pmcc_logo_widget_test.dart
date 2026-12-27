@@ -20,6 +20,6 @@ void main() {
 
     expect(find.byType(PMCCLogoWidget), findsOneWidget);
     expect(find.text('PMCC'), findsOneWidget);
-    expect(find.text('4th WATCH'), findsOneWidget);
+    expect(find.text('MOBILE'), findsOneWidget);
   });
 }

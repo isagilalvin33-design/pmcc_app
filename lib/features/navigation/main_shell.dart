@@ -7,7 +7,7 @@ import '../../shared/widgets/pmcc_drawer.dart';
 import '../home/presentation/home_screen.dart';
 import '../sermons/presentation/sermon_library_screen.dart';
 import '../watch/presentation/watch_screen.dart';
-import '../prayer/presentation/prayer_screen.dart';
+import '../giving/presentation/giving_screen.dart';
 import '../bible/presentation/bible_screen.dart';
 
 // Riverpod Provider for Active Tab Index
@@ -23,7 +23,7 @@ class MainShellScreen extends ConsumerWidget {
     HomeScreen(),
     SermonLibraryScreen(),
     WatchScreen(), // Live Service / Watch in the middle (index 2)
-    PrayerScreen(),
+    GivingScreen(), // Digital Giving & Tithes at index 3
     BibleScreen(),
   ];
 
@@ -134,9 +134,9 @@ class MainShellScreen extends ConsumerWidget {
                     label: 'Live Service',
                   ),
                   const NavigationDestination(
-                    icon: Icon(Icons.volunteer_activism_outlined),
-                    selectedIcon: Icon(Icons.volunteer_activism_rounded),
-                    label: 'Prayer',
+                    icon: Icon(Icons.card_giftcard_outlined),
+                    selectedIcon: Icon(Icons.card_giftcard_rounded),
+                    label: 'Giving',
                   ),
                   const NavigationDestination(
                     icon: Icon(Icons.menu_book_outlined),

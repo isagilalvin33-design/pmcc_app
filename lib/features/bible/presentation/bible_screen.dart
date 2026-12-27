@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
 import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
+import '../../../shared/widgets/pmcc_drawer.dart';
 import '../data/bible_database_helper.dart';
 import 'providers/bible_providers.dart';
 import 'widgets/book_picker_sheet.dart';
@@ -20,7 +21,7 @@ class BibleScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.sheetRadius),
       builder: (context) => const BookPickerSheet(),
     );
   }
@@ -30,7 +31,7 @@ class BibleScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.sheetRadius),
       builder: (context) => const ChapterPickerSheet(),
     );
   }
@@ -39,7 +40,7 @@ class BibleScreen extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.sheetRadius),
       builder: (context) => const ReaderThemeSelector(),
     );
   }
@@ -114,9 +115,17 @@ class BibleScreen extends ConsumerWidget {
     return PMCCAppBackground(
       child: Scaffold(
         backgroundColor: bgColor,
+        drawer: const PMCCDrawer(),
         appBar: AppBar(
-          backgroundColor: const Color(0xEE240A3C),
+          backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
           elevation: 0,
+          leading: Builder(
+            builder: (context) => IconButton(
+              icon: Icon(Icons.menu_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
+              tooltip: 'Side Navigation Menu',
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            ),
+          ),
           title: GestureDetector(
             onTap: () => _openBookPicker(context),
             child: Row(
@@ -124,13 +133,13 @@ class BibleScreen extends ConsumerWidget {
               children: [
                 Text(
                   '${book.name} $chapter',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
-                    color: PMCCColors.cleanWhite,
+                    color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary,
                   ),
                 ),
-                const Icon(Icons.arrow_drop_down_rounded, color: PMCCColors.warmGold, size: 24),
+                Icon(Icons.arrow_drop_down_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple, size: 24),
               ],
             ),
           ),
@@ -141,13 +150,13 @@ class BibleScreen extends ConsumerWidget {
                 final nextTranslation = translation == 'KJV' ? 'WEB' : 'KJV';
                 ref.read(selectedTranslationProvider.notifier).state = nextTranslation;
               },
-              borderRadius: BorderRadius.zero,
+              borderRadius: PMCCCorners.badgeRadius,
               child: Container(
                 margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: PMCCColors.warmGold,
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
                 child: Text(
                   translation,
@@ -162,14 +171,14 @@ class BibleScreen extends ConsumerWidget {
 
             // Theme / Typography Settings
             IconButton(
-              icon: const Icon(Icons.text_format_rounded, color: PMCCColors.cleanWhite),
+              icon: Icon(Icons.text_format_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
               tooltip: 'Reader Settings',
               onPressed: () => _openThemeSelector(context),
             ),
 
             // Full Text Search
             IconButton(
-              icon: const Icon(Icons.search_rounded, color: PMCCColors.cleanWhite),
+              icon: Icon(Icons.search_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
               tooltip: 'Search Scriptures',
               onPressed: () {
                 Navigator.push(
@@ -181,7 +190,7 @@ class BibleScreen extends ConsumerWidget {
 
             // My Bible (Bookmarks, Highlights, Notes, History)
             IconButton(
-              icon: const Icon(Icons.bookmark_border_rounded, color: PMCCColors.cleanWhite),
+              icon: Icon(Icons.bookmark_border_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
               tooltip: 'My Bible Study',
               onPressed: () {
                 Navigator.push(
@@ -199,12 +208,12 @@ class BibleScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: isDark
-                    ? PMCCColors.darkCard.withValues(alpha: 0.5)
-                    : PMCCColors.paleLavender,
+                    ? PMCCColors.darkCard
+                    : PMCCColors.cleanWhite,
                 border: Border(
                   bottom: BorderSide(
                     color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                    width: 1.5,
+                    width: 1,
                   ),
                 ),
               ),
@@ -218,16 +227,16 @@ class BibleScreen extends ConsumerWidget {
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       side: BorderSide(
-                        color: isDark ? PMCCColors.softLavender : PMCCColors.borderLightEmphasis,
-                        width: 1.5,
+                        color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                        width: 1,
                       ),
-                      foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine,
-                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                      foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple,
+                      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                     ),
-                    icon: Icon(Icons.menu_book_rounded, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.deepAubergine),
+                    icon: Icon(Icons.menu_book_rounded, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple),
                     label: Text(
                       book.name,
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple),
                     ),
                   ),
                   OutlinedButton.icon(
@@ -237,26 +246,26 @@ class BibleScreen extends ConsumerWidget {
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       side: BorderSide(
-                        color: isDark ? PMCCColors.softLavender : PMCCColors.borderLightEmphasis,
-                        width: 1.5,
+                        color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                        width: 1,
                       ),
-                      foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine,
-                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                      foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple,
+                      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                     ),
-                    icon: Icon(Icons.format_list_numbered_rounded, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.deepAubergine),
+                    icon: Icon(Icons.format_list_numbered_rounded, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple),
                     label: Text(
                       'Chapter $chapter of ${book.totalChapters}',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple),
                     ),
                   ),
                 ],
               ),
             ),
 
-            // Scripture Reader Area
+            // Scripture Reader Area with Rounded Cards
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
                 itemCount: verses.length,
                 itemBuilder: (context, index) {
                   final verseObj = verses[index];
@@ -285,16 +294,26 @@ class BibleScreen extends ConsumerWidget {
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      margin: const EdgeInsets.symmetric(vertical: 6),
-                      padding: const EdgeInsets.all(12),
+                      margin: const EdgeInsets.symmetric(vertical: 5),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? PMCCColors.warmGold.withValues(alpha: 0.3)
-                            : highlightBgColor,
-                        borderRadius: BorderRadius.zero,
-                        border: isSelected
-                            ? Border.all(color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta, width: 1.5)
-                            : null,
+                            ? PMCCColors.warmGold.withValues(alpha: 0.25)
+                            : (highlightBgColor ?? (isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite)),
+                        borderRadius: PMCCCorners.cardRadius,
+                        border: Border.all(
+                          color: isSelected
+                              ? (isDark ? PMCCColors.warmGold : PMCCColors.brandPurple)
+                              : (isDark ? PMCCColors.borderDark : PMCCColors.borderLight),
+                          width: isSelected ? 1.5 : 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: PMCCColors.deepAubergine.withValues(alpha: isDark ? 0.2 : 0.04),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
                       child: RichText(
                         text: TextSpan(
@@ -304,7 +323,7 @@ class BibleScreen extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: fontSize - 2,
                                 fontWeight: FontWeight.w900,
-                                color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                                color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                               ),
                             ),
                             TextSpan(
@@ -328,9 +347,9 @@ class BibleScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xEE240A3C) : const Color(0xF0FFFFFF),
+                color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
                 border: Border(
-                  top: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                  top: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -346,17 +365,18 @@ class BibleScreen extends ConsumerWidget {
                   ElevatedButton.icon(
                     onPressed: () => _previousChapter(ref),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isDark ? const Color(0xEA1B072D) : PMCCColors.paleLavender,
-                      foregroundColor: isDark ? PMCCColors.textDarkPrimary : PMCCColors.deepAubergine,
+                      backgroundColor: isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender,
+                      foregroundColor: isDark ? PMCCColors.textDarkPrimary : PMCCColors.brandPurple,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      elevation: 0,
                       side: BorderSide(
                         color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                        width: 1.5,
+                        width: 1,
                       ),
-                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                     ),
-                    icon: Icon(Icons.arrow_back_ios_rounded, size: 14, color: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine),
-                    label: Text('Prev', style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine)),
+                    icon: Icon(Icons.arrow_back_ios_rounded, size: 14, color: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple),
+                    label: Text('Prev', style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple)),
                   ),
                   Text(
                     '${book.name} $chapter',
@@ -365,10 +385,11 @@ class BibleScreen extends ConsumerWidget {
                   ElevatedButton.icon(
                     onPressed: () => _nextChapter(ref),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                      backgroundColor: PMCCColors.brandPurple,
                       foregroundColor: PMCCColors.cleanWhite,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                      elevation: 1,
+                      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                     ),
                     label: const Text('Next', style: TextStyle(fontWeight: FontWeight.bold, color: PMCCColors.cleanWhite)),
                     icon: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: PMCCColors.cleanWhite),

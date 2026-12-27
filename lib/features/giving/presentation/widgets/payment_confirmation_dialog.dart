@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
+import '../../data/giving_repository.dart';
 import '../providers/giving_providers.dart';
 
 class PaymentConfirmationDialog extends StatelessWidget {
@@ -15,12 +17,26 @@ class PaymentConfirmationDialog extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final txId = 'PMCC-${DateTime.now().millisecondsSinceEpoch.toString().substring(5)}';
 
+    // Record pending transaction reference in repository
+    GivingRepository().recordGivingTransaction(
+      GivingRecord(
+        id: txId,
+        amount: givingState.totalAmount,
+        currency: givingState.selectedCurrency,
+        givingPurpose: givingState.purposeName,
+        paymentMethod: givingState.paymentMethodName,
+        paymentReference: txId,
+        paymentStatus: 'pending',
+        createdAt: DateTime.now(),
+      ),
+    );
+
     return AlertDialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.dialogRadius,
         side: BorderSide(
           color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-          width: 1.5,
+          width: 1,
         ),
       ),
       backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
@@ -29,20 +45,18 @@ class PaymentConfirmationDialog extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: isDark
-                  ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
-                  : PMCCColors.royalMagenta.withValues(alpha: 0.15),
+              color: PMCCColors.brandPurple.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.check_circle_rounded,
-              color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
+            child: const Icon(
+              Icons.schedule_send_rounded,
+              color: PMCCColors.brandPurple,
               size: 40,
             ),
           ),
           const SizedBox(height: 12),
           Text(
-            'Giving Instruction & Receipt',
+            'Giving Instruction & Pending Reference',
             textAlign: TextAlign.center,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
           ),
@@ -57,30 +71,30 @@ class PaymentConfirmationDialog extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: isDark ? PMCCColors.darkBackground : PMCCColors.paleLavender,
-                borderRadius: BorderRadius.zero,
+                color: isDark ? PMCCColors.darkSurface : PMCCColors.lightBackground,
+                borderRadius: PMCCCorners.cardRadius,
                 border: Border.all(
                   color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                  width: 1.5,
+                  width: 1,
                 ),
               ),
               child: Column(
                 children: [
                   Text(
-                    'TOTAL GIVING AMOUNT',
+                    'TOTAL GIVING AMOUNT (${givingState.selectedCurrency})',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
-                      color: isDark ? PMCCColors.warmGold : PMCCColors.textSecondary,
+                      color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '\$${givingState.totalAmount.toStringAsFixed(2)}',
+                    givingState.formattedTotal,
                     style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine,
+                      color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary,
                     ),
                   ),
                 ],
@@ -89,11 +103,13 @@ class PaymentConfirmationDialog extends StatelessWidget {
             const SizedBox(height: 16),
             _buildDetailRow('Transaction Ref:', txId, isDark),
             _buildDetailRow('Purpose:', givingState.purposeName, isDark),
+            _buildDetailRow('Currency:', givingState.selectedCurrency, isDark),
             _buildDetailRow('Payment Method:', givingState.paymentMethodName, isDark),
             if (givingState.paymentMethod != PaymentMethod.creditCard)
               _buildDetailRow('Mobile Number:', givingState.phoneNumber.isEmpty ? '+256770001122' : givingState.phoneNumber, isDark),
-            _buildDetailRow('Merchant ID:', 'PMCC 4th Watch (Code: PMCC01)', isDark),
-            const Divider(height: 24, thickness: 1.5),
+            _buildDetailRow('Merchant ID:', 'PMCC Church (Code: PMCC01)', isDark),
+            _buildDetailRow('Status:', 'Pending Reconciliation', isDark),
+            const Divider(height: 24, thickness: 1),
             Text(
               'USSD Payment Steps:',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
@@ -101,10 +117,10 @@ class PaymentConfirmationDialog extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               givingState.paymentMethod == PaymentMethod.mtnMobileMoney
-                  ? '1. Dial *165# on your phone.\n2. Select Option 4 (Payments).\n3. Enter Merchant Code: PMCC01.\n4. Enter Amount \$${givingState.totalAmount.toStringAsFixed(0)} (UGX equivalent).\n5. Enter your PIN to approve.'
+                  ? '1. Dial *165# on your phone.\n2. Select Option 4 (Payments).\n3. Enter Merchant Code: PMCC01.\n4. Enter Amount ${givingState.formattedTotal}.\n5. Enter your PIN to approve.'
                   : givingState.paymentMethod == PaymentMethod.airtelMoney
-                      ? '1. Dial *185# on your phone.\n2. Select Pay Merchant.\n3. Enter Merchant Code: PMCC01.\n4. Enter Amount \$${givingState.totalAmount.toStringAsFixed(0)} (UGX equivalent).\n5. Enter your PIN to approve.'
-                      : 'Card payment authorization sent to issuer. You will receive an SMS payment notification shortly.',
+                      ? '1. Dial *185# on your phone.\n2. Select Pay Merchant.\n3. Enter Merchant Code: PMCC01.\n4. Enter Amount ${givingState.formattedTotal}.\n5. Enter your PIN to approve.'
+                      : 'Card payment instruction logged. Final settlement subject to gateway authorization.',
               style: TextStyle(
                 fontSize: 12,
                 height: 1.4,
@@ -120,11 +136,11 @@ class PaymentConfirmationDialog extends StatelessWidget {
           child: ElevatedButton(
             onPressed: () => Navigator.pop(context),
             style: ElevatedButton.styleFrom(
-              backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+              backgroundColor: PMCCColors.brandPurple,
               foregroundColor: PMCCColors.cleanWhite,
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+              shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
             ),
-            child: const Text('Done & Thank You', style: TextStyle(color: PMCCColors.cleanWhite, fontWeight: FontWeight.bold)),
+            child: const Text('I Have Completed Payment', style: TextStyle(color: PMCCColors.cleanWhite, fontWeight: FontWeight.bold)),
           ),
         ),
       ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// PMCC Official Mobile Application Brand Colors & Design Tokens
+/// PMCC Mobile Brand Colors & Design Tokens
 class PMCCColors {
   PMCCColors._();
 

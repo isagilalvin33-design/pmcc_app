@@ -57,7 +57,7 @@ class PrayerRequestsNotifier extends StateNotifier<List<PrayerRequestModel>> {
       isAnonymous: false,
       category: 'Ministry',
       requestText:
-          'Interceding for the upcoming 4th Watch Evangelism Outreach in Kampala. Pray for salvation of souls and God\'s anointed power upon the speakers.',
+          'Interceding for the upcoming Evangelism Outreach in Kampala. Pray for salvation of souls and God\'s anointed power upon the speakers.',
       prayedCount: 79,
       createdAt: DateTime.now().subtract(const Duration(days: 2)),
       syncStatus: 'synced',

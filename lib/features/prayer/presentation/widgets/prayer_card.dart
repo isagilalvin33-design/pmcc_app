@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../domain/models/prayer_request_model.dart';
 
 class PrayerCard extends StatelessWidget {
@@ -34,7 +35,7 @@ class PrayerCard extends StatelessWidget {
       case 'Family':
         return PMCCColors.royalMagenta;
       case 'Ministry':
-        return PMCCColors.deepAubergine;
+        return PMCCColors.brandPurple;
       default:
         return PMCCColors.textSecondary;
     }
@@ -50,12 +51,10 @@ class PrayerCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.cardRadius,
         border: Border.all(
-          color: isDark
-              ? PMCCColors.royalMagenta.withValues(alpha: 0.25)
-              : PMCCColors.softLavender,
-          width: 1.5,
+          color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+          width: 1,
         ),
         boxShadow: [
           BoxShadow(
@@ -119,7 +118,7 @@ class PrayerCard extends StatelessWidget {
                   color: categoryColor == PMCCColors.warmGold
                       ? PMCCColors.warmGold.withValues(alpha: 0.25)
                       : categoryColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
                 child: Text(
                   request.category.toUpperCase(),
@@ -164,16 +163,16 @@ class PrayerCard extends StatelessWidget {
               ),
               InkWell(
                 onTap: onPrayedToggle,
-                borderRadius: BorderRadius.zero,
+                borderRadius: PMCCCorners.buttonRadius,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
                     color: request.hasUserPrayed
-                        ? PMCCColors.royalMagenta
-                        : PMCCColors.royalMagenta.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.zero,
+                        ? PMCCColors.brandPurple
+                        : PMCCColors.brandPurple.withValues(alpha: 0.1),
+                    borderRadius: PMCCCorners.buttonRadius,
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -185,7 +184,7 @@ class PrayerCard extends StatelessWidget {
                         size: 16,
                         color: request.hasUserPrayed
                             ? PMCCColors.cleanWhite
-                            : PMCCColors.royalMagenta,
+                            : PMCCColors.brandPurple,
                       ),
                       const SizedBox(width: 6),
                       Text(
@@ -195,7 +194,7 @@ class PrayerCard extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                           color: request.hasUserPrayed
                               ? PMCCColors.cleanWhite
-                              : PMCCColors.royalMagenta,
+                              : PMCCColors.brandPurple,
                         ),
                       ),
                     ],

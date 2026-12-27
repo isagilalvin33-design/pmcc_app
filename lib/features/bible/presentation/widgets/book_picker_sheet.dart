@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../data/bible_database_helper.dart';
 import '../../domain/models/bible_book.dart';
 import '../providers/bible_providers.dart';
@@ -46,32 +47,27 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
       itemBuilder: (context, index) {
         final book = books[index];
         return Card(
-          margin: const EdgeInsets.symmetric(vertical: 6),
+          margin: const EdgeInsets.symmetric(vertical: 5),
           color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-          shape: BorderSide(
-            color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-            width: 1.5,
-          ) == BorderSide.none
-              ? const RoundedRectangleBorder(borderRadius: BorderRadius.zero)
-              : RoundedRectangleBorder(
-                  borderRadius: BorderRadius.zero,
-                  side: BorderSide(
-                    color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                    width: 1.5,
-                  ),
-                ),
+          shape: RoundedRectangleBorder(
+            borderRadius: PMCCCorners.cardRadius,
+            side: BorderSide(
+              color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+              width: 1,
+            ),
+          ),
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             leading: CircleAvatar(
-              backgroundColor: book.testament == 'OT'
-                  ? PMCCColors.deepAubergine.withValues(alpha: 0.15)
-                  : PMCCColors.royalMagenta.withValues(alpha: 0.15),
+              backgroundColor: isDark
+                  ? PMCCColors.deepAubergine
+                  : (book.testament == 'OT' ? PMCCColors.softLavender : PMCCColors.paleLavender),
               child: Text(
                 book.abbreviation,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: isDark ? PMCCColors.warmGold : (book.testament == 'OT' ? PMCCColors.deepAubergine : PMCCColors.royalMagenta),
+                  color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                 ),
               ),
             ),
@@ -83,7 +79,7 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
               '${book.category} • ${book.totalChapters} Chapters',
               style: TextStyle(fontSize: 12, color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary),
             ),
-            trailing: Icon(Icons.arrow_forward_ios_rounded, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
+            trailing: Icon(Icons.arrow_forward_ios_rounded, size: 14, color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple),
             onTap: () {
               ref.read(selectedBookProvider.notifier).state = book;
               ref.read(selectedChapterProvider.notifier).state = 1;
@@ -111,8 +107,8 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: isDark ? PMCCColors.darkBackground : PMCCColors.cleanWhite,
-            borderRadius: BorderRadius.zero,
+            color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+            borderRadius: PMCCCorners.sheetRadius,
           ),
           child: Column(
             children: [
@@ -122,7 +118,7 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
                 height: 4,
                 decoration: BoxDecoration(
                   color: Colors.grey.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
               ),
               const SizedBox(height: 12),
@@ -130,7 +126,7 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   children: [
-                    Icon(Icons.menu_book_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine),
+                    Icon(Icons.menu_book_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
                     const SizedBox(width: 8),
                     Text(
                       'Select Bible Book',
@@ -161,7 +157,7 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
                   decoration: InputDecoration(
                     hintText: 'Search 66 Books (e.g., Genesis, John)...',
                     hintStyle: TextStyle(color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary),
-                    prefixIcon: Icon(Icons.search_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                    prefixIcon: Icon(Icons.search_rounded, color: PMCCColors.brandPurple),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
                             icon: Icon(Icons.clear_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
@@ -172,11 +168,14 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
                           )
                         : null,
                     filled: true,
-                    fillColor: isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender.withValues(alpha: 0.3),
+                    fillColor: isDark ? PMCCColors.darkCard : PMCCColors.lightBackground,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    border: OutlineInputBorder(
+                      borderRadius: PMCCCorners.inputRadius,
+                    ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                      borderRadius: PMCCCorners.inputRadius,
+                      borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                     ),
                   ),
                 ),
@@ -186,8 +185,8 @@ class _BookPickerSheetState extends ConsumerState<BookPickerSheet>
               // Old Testament / New Testament Tabs
               TabBar(
                 controller: _tabController,
-                indicatorColor: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
-                labelColor: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                indicatorColor: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+                labelColor: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                 unselectedLabelColor: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
                 labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                 tabs: [

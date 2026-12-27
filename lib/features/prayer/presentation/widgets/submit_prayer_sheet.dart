@@ -51,7 +51,7 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Your prayer request has been posted on the wall.'),
-        backgroundColor: PMCCColors.deepAubergine,
+        backgroundColor: PMCCColors.brandPurple,
       ),
     );
   }
@@ -61,7 +61,10 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+      decoration: BoxDecoration(
+        color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+        borderRadius: PMCCCorners.sheetRadius,
+      ),
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
         left: 20,
@@ -81,7 +84,7 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: Colors.grey.withValues(alpha: 0.4),
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.badgeRadius,
                   ),
                 ),
               ),
@@ -90,7 +93,7 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
                 children: [
                   Icon(
                     Icons.volunteer_activism_rounded,
-                    color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                    color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -123,12 +126,12 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
                   return ChoiceChip(
                     label: Text(cat),
                     selected: isSelected,
-                    selectedColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                    selectedColor: PMCCColors.brandPurple,
                     backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.paleLavender,
-                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    shape: RoundedRectangleBorder(borderRadius: PMCCCorners.badgeRadius),
                     side: BorderSide(
                       color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                      width: 1.5,
+                      width: 1,
                     ),
                     labelStyle: TextStyle(
                       color: isSelected ? PMCCColors.cleanWhite : (isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
@@ -151,10 +154,13 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
                   decoration: InputDecoration(
                     labelText: 'Your Name (e.g. Sis. Mary)',
                     labelStyle: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
-                    prefixIcon: Icon(Icons.person_outline_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                    prefixIcon: Icon(Icons.person_outline_rounded, color: PMCCColors.brandPurple),
+                    border: OutlineInputBorder(
+                      borderRadius: PMCCCorners.inputRadius,
+                    ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                      borderRadius: PMCCCorners.inputRadius,
+                      borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                     ),
                   ),
                 ),
@@ -167,7 +173,7 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
                 title: Text('Post Anonymously', style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary, fontWeight: FontWeight.w600)),
                 subtitle: Text('Hide your name on the public prayer wall', style: TextStyle(color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary, fontSize: 12)),
                 value: _isAnonymous,
-                activeTrackColor: PMCCColors.royalMagenta,
+                activeTrackColor: PMCCColors.brandPurple,
                 onChanged: (val) {
                   setState(() => _isAnonymous = val);
                 },
@@ -183,9 +189,12 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
                   labelText: 'Describe your prayer request...',
                   labelStyle: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
                   alignLabelWithHint: true,
+                  border: OutlineInputBorder(
+                    borderRadius: PMCCCorners.inputRadius,
+                  ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                    borderRadius: PMCCCorners.inputRadius,
+                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                   ),
                 ),
                 validator: (val) {
@@ -201,11 +210,11 @@ class _SubmitPrayerSheetState extends ConsumerState<SubmitPrayerSheet> {
               ElevatedButton.icon(
                 onPressed: _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                  backgroundColor: PMCCColors.brandPurple,
                   foregroundColor: PMCCColors.cleanWhite,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: PMCCCorners.buttonRadius,
                   ),
                 ),
                 icon: const Icon(Icons.send_rounded, size: 18, color: PMCCColors.cleanWhite),

@@ -23,7 +23,7 @@ class AboutChurchSheet extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: Colors.grey.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
               ),
             ),
@@ -44,7 +44,7 @@ class AboutChurchSheet extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Official Mobile App',
+                        'PMCC Mobile',
                         style: TextStyle(fontSize: 12, color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
                       ),
                     ],
@@ -93,7 +93,7 @@ class AboutChurchSheet extends StatelessWidget {
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: isDark ? PMCCColors.darkBackground : PMCCColors.paleLavender,
-                borderRadius: BorderRadius.zero,
+                borderRadius: PMCCCorners.cardRadius,
                 border: Border.all(
                   color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
                   width: 1.5,

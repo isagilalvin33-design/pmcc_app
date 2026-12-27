@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
+import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
 import '../../../shared/widgets/pmcc_image_mockup.dart';
 import 'providers/radio_providers.dart';
@@ -34,12 +35,13 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
 
   void _showSleepTimerModal(BuildContext context, WidgetRef ref) {
     final currentState = ref.read(radioStateProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     showModalBottomSheet(
       context: context,
-      backgroundColor: PMCCColors.deepAubergine,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
-        side: BorderSide(color: PMCCColors.softLavender, width: 1.5),
+      backgroundColor: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+      shape: RoundedRectangleBorder(
+        borderRadius: PMCCCorners.sheetRadius,
       ),
       builder: (context) {
         final currentTimer = currentState.sleepTimerMinutes;
@@ -52,19 +54,19 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: PMCCColors.softLavender.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.zero,
+                  color: Colors.grey.withValues(alpha: 0.4),
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
               ),
               const SizedBox(height: 16),
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.bedtime_rounded, color: PMCCColors.warmGold),
-                  SizedBox(width: 8),
+                  Icon(Icons.bedtime_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
+                  const SizedBox(width: 8),
                   Text(
                     'Sleep Timer',
                     style: TextStyle(
-                      color: PMCCColors.cleanWhite,
+                      color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -72,11 +74,11 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                 ],
               ),
               const SizedBox(height: 8),
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Automatically stop web radio playback after specified duration.',
-                  style: TextStyle(color: PMCCColors.softLavender, fontSize: 13),
+                  style: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary, fontSize: 13),
                 ),
               ),
               const SizedBox(height: 20),
@@ -105,15 +107,16 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
     int? minutes,
     bool isSelected,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
-      selectedColor: PMCCColors.warmGold,
-      backgroundColor: PMCCColors.royalMagenta.withValues(alpha: 0.5),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-      side: const BorderSide(color: PMCCColors.softLavender, width: 1.5),
+      selectedColor: PMCCColors.brandPurple,
+      backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.paleLavender,
+      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.badgeRadius),
+      side: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
       labelStyle: TextStyle(
-        color: isSelected ? PMCCColors.deepAubergine : PMCCColors.cleanWhite,
+        color: isSelected ? PMCCColors.cleanWhite : (isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
         fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
       ),
       onSelected: (selected) {
@@ -136,6 +139,7 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
     final radioState = ref.watch(radioStateProvider);
     final weeklySchedule = ref.watch(weeklyScheduleProvider);
     final currentProgram = radioState.currentProgram;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (radioState.isPlaying) {
       if (!_visualizerController.isAnimating) {
@@ -151,15 +155,15 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: const Color(0xEE240A3C),
+          backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded, color: PMCCColors.cleanWhite),
+            icon: Icon(Icons.arrow_back_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
             onPressed: () => Navigator.maybePop(context),
           ),
-          title: const Text(
+          title: Text(
             'PMCC Web Radio',
-            style: TextStyle(color: PMCCColors.cleanWhite, fontWeight: FontWeight.bold),
+            style: TextStyle(color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary, fontWeight: FontWeight.bold),
           ),
           actions: [
             IconButton(
@@ -167,7 +171,7 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                 Icons.bedtime_rounded,
                 color: radioState.sleepTimerMinutes != null
                     ? PMCCColors.warmGold
-                    : PMCCColors.cleanWhite,
+                    : (isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
               ),
               tooltip: 'Sleep Timer',
               onPressed: () => _showSleepTimerModal(context, ref),
@@ -184,16 +188,17 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                   width: double.infinity,
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
+                    gradient: LinearGradient(
+                      colors: isDark
+                          ? [PMCCColors.deepAubergine, PMCCColors.royalMagenta]
+                          : [PMCCColors.brandPurple, PMCCColors.royalMagenta],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
-                    borderRadius: BorderRadius.zero,
-                    border: Border.all(color: PMCCColors.softLavender, width: 1.5),
+                    borderRadius: PMCCCorners.cardRadius,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.3),
+                        color: PMCCColors.brandPurple.withValues(alpha: 0.3),
                         blurRadius: 16,
                         offset: const Offset(0, 8),
                       ),
@@ -206,9 +211,9 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: PMCCColors.red,
-                              borderRadius: BorderRadius.zero,
+                              borderRadius: PMCCCorners.badgeRadius,
                             ),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
@@ -230,8 +235,8 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
-                                color: PMCCColors.warmGold.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.zero,
+                                color: PMCCColors.warmGold.withValues(alpha: 0.25),
+                                borderRadius: PMCCCorners.badgeRadius,
                                 border: Border.all(color: PMCCColors.warmGold, width: 1),
                               ),
                               child: Row(
@@ -253,14 +258,13 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                         ],
                       ),
                       const SizedBox(height: 18),
-                      // Custom Radio Artwork using PMCCImageMockup
-                      const PMCCImageMockup(
+                      PMCCImageMockup(
                         width: 110,
                         height: 110,
                         title: 'Voice of Truth',
                         category: '24/7 Radio',
                         icon: Icons.radio_rounded,
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.imageRadius,
                       ),
                       const SizedBox(height: 18),
                       Text(
@@ -315,9 +319,9 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                             margin: const EdgeInsets.symmetric(horizontal: 2.5),
                             width: 4,
                             height: barHeight,
-                            decoration: const BoxDecoration(
-                              color: PMCCColors.warmGold,
-                              borderRadius: BorderRadius.zero,
+                            decoration: BoxDecoration(
+                              color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+                              borderRadius: PMCCCorners.badgeRadius,
                             ),
                           );
                         }),
@@ -337,16 +341,15 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                     height: 84,
                     width: 84,
                     decoration: BoxDecoration(
-                      shape: BoxShape.rectangle,
-                      borderRadius: BorderRadius.zero,
+                      shape: BoxShape.circle,
                       gradient: const LinearGradient(
-                        colors: [PMCCColors.warmGold, PMCCColors.royalMagenta],
+                        colors: [PMCCColors.brandPurple, PMCCColors.royalMagenta],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: PMCCColors.royalMagenta.withValues(alpha: 0.4),
+                          color: PMCCColors.brandPurple.withValues(alpha: 0.4),
                           blurRadius: 20,
                           spreadRadius: 2,
                         ),
@@ -354,7 +357,7 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                     ),
                     child: Center(
                       child: radioState.isBuffering
-                          ? const CircularProgressIndicator(color: PMCCColors.deepAubergine)
+                          ? const CircularProgressIndicator(color: PMCCColors.cleanWhite)
                           : Icon(
                               radioState.isPlaying
                                   ? Icons.pause_rounded
@@ -372,9 +375,9 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   decoration: BoxDecoration(
-                    color: PMCCColors.deepAubergine.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.zero,
-                    border: Border.all(color: PMCCColors.softLavender.withValues(alpha: 0.5), width: 1.0),
+                    color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
+                    borderRadius: PMCCCorners.cardRadius,
+                    border: Border.all(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                   ),
                   child: Row(
                     children: [
@@ -382,15 +385,15 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                         radioState.volume == 0
                             ? Icons.volume_off_rounded
                             : Icons.volume_down_rounded,
-                        color: PMCCColors.softLavender,
+                        color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple,
                       ),
                       Expanded(
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
-                            activeTrackColor: PMCCColors.warmGold,
-                            inactiveTrackColor: PMCCColors.royalMagenta.withValues(alpha: 0.5),
-                            thumbColor: PMCCColors.warmGold,
-                            overlayColor: PMCCColors.warmGold.withValues(alpha: 0.2),
+                            activeTrackColor: PMCCColors.brandPurple,
+                            inactiveTrackColor: PMCCColors.softLavender,
+                            thumbColor: PMCCColors.brandPurple,
+                            overlayColor: PMCCColors.brandPurple.withValues(alpha: 0.2),
                           ),
                           child: Slider(
                             value: radioState.volume,
@@ -402,9 +405,9 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                           ),
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.volume_up_rounded,
-                        color: PMCCColors.softLavender,
+                        color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple,
                       ),
                     ],
                   ),
@@ -413,12 +416,12 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                 const SizedBox(height: 32),
 
                 // 5. Weekly Programme Schedule Header & List
-                const Align(
+                Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'Weekly Programme Schedule',
                     style: TextStyle(
-                      color: PMCCColors.cleanWhite,
+                      color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -437,15 +440,13 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                     return Container(
                       margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: isSelected
-                            ? PMCCColors.deepAubergine
-                            : PMCCColors.darkCard,
-                        borderRadius: BorderRadius.zero,
+                        color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
+                        borderRadius: PMCCCorners.cardRadius,
                         border: Border.all(
                           color: isSelected
-                              ? PMCCColors.warmGold
-                              : PMCCColors.softLavender,
-                          width: isSelected ? 2.0 : 1.5,
+                              ? PMCCColors.brandPurple
+                              : (isDark ? PMCCColors.borderDark : PMCCColors.borderLight),
+                          width: isSelected ? 2.0 : 1.0,
                         ),
                       ),
                       child: ListTile(
@@ -453,17 +454,17 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                             const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         leading: CircleAvatar(
                           backgroundColor: isSelected
-                              ? PMCCColors.warmGold
-                              : PMCCColors.deepAubergine,
+                              ? PMCCColors.brandPurple
+                              : (isDark ? PMCCColors.deepAubergine : PMCCColors.softLavender),
                           child: Icon(
                             Icons.radio_rounded,
-                            color: isSelected ? PMCCColors.deepAubergine : PMCCColors.warmGold,
+                            color: isSelected ? PMCCColors.cleanWhite : PMCCColors.brandPurple,
                           ),
                         ),
                         title: Text(
                           prog.title,
-                          style: const TextStyle(
-                            color: PMCCColors.cleanWhite,
+                          style: TextStyle(
+                            color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary,
                             fontWeight: FontWeight.bold,
                             fontSize: 15,
                           ),
@@ -474,14 +475,14 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                             const SizedBox(height: 2),
                             Text(
                               '${prog.presenter} • ${prog.dayOfWeek}',
-                              style: const TextStyle(
-                                  color: PMCCColors.softLavender, fontSize: 12),
+                              style: TextStyle(
+                                  color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary, fontSize: 12),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               prog.timeSlot,
                               style: const TextStyle(
-                                color: PMCCColors.warmGold,
+                                color: PMCCColors.brandPurple,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -493,11 +494,12 @@ class _WebRadioScreenState extends ConsumerState<WebRadioScreen>
                             isSelected && radioState.isPlaying
                                 ? Icons.pause_circle_filled_rounded
                                 : Icons.play_circle_fill_rounded,
-                            color: PMCCColors.warmGold,
+                            color: PMCCColors.brandPurple,
                             size: 32,
                           ),
                           onPressed: () {
                             if (isSelected) {
+                              ref.read(radioStateProvider.notifier).setVolume(radioState.volume);
                               ref.read(radioStateProvider.notifier).togglePlayPause();
                             } else {
                               ref.read(radioStateProvider.notifier).selectProgram(prog);

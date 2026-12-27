@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../providers/bible_providers.dart';
 
 class ChapterPickerSheet extends ConsumerWidget {
@@ -20,8 +21,8 @@ class ChapterPickerSheet extends ConsumerWidget {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: isDark ? PMCCColors.darkBackground : PMCCColors.cleanWhite,
-            borderRadius: BorderRadius.zero,
+            color: isDark ? PMCCColors.darkSurface : PMCCColors.cleanWhite,
+            borderRadius: PMCCCorners.sheetRadius,
           ),
           child: Column(
             children: [
@@ -31,7 +32,7 @@ class ChapterPickerSheet extends ConsumerWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: Colors.grey.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
               ),
               const SizedBox(height: 12),
@@ -77,23 +78,23 @@ class ChapterPickerSheet extends ConsumerWidget {
                         ref.read(userHistoryProvider.notifier).addHistory(book, chapterNum);
                         Navigator.pop(context);
                       },
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: PMCCCorners.cardRadius,
                       child: Container(
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
+                              ? PMCCColors.brandPurple
                               : (isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite),
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.cardRadius,
                           border: Border.all(
                             color: isSelected
-                                ? (isDark ? PMCCColors.borderDarkEmphasis : PMCCColors.deepAubergine)
+                                ? PMCCColors.brandPurple
                                 : (isDark ? PMCCColors.borderDark : PMCCColors.borderLight),
-                            width: isSelected ? 2.0 : 1.5,
+                            width: isSelected ? 2.0 : 1.0,
                           ),
                           boxShadow: [
                             if (isSelected)
                               BoxShadow(
-                                color: PMCCColors.royalMagenta.withValues(alpha: 0.4),
+                                color: PMCCColors.brandPurple.withValues(alpha: 0.4),
                                 blurRadius: 6,
                                 offset: const Offset(0, 3),
                               ),

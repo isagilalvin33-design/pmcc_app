@@ -33,14 +33,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
-    final success = await ref.read(authProvider.notifier).signInWithEmail(
+    final errorMsg = await ref.read(authProvider.notifier).signInWithEmail(
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
     setState(() => _isLoading = false);
 
     if (mounted) {
-      if (success) {
+      if (errorMsg == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Welcome back! Signed in successfully.'),
@@ -50,8 +50,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         Navigator.pop(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sign in failed. Please check credentials.'),
+          SnackBar(
+            content: Text(errorMsg.isNotEmpty ? errorMsg : 'Sign in failed. Please check credentials.'),
             backgroundColor: PMCCColors.red,
           ),
         );
@@ -119,7 +119,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Official Mobile App',
+                        'PMCC Mobile',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
@@ -136,7 +136,64 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
                         ),
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 24),
+
+                      // Tab Switcher between Sign In and Create Account
+                      Container(
+                        decoration: BoxDecoration(
+                          color: isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender,
+                          borderRadius: PMCCCorners.buttonRadius,
+                        ),
+                        padding: const EdgeInsets.all(4),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(vertical: 10),
+                                decoration: BoxDecoration(
+                                  color: PMCCColors.brandPurple,
+                                  borderRadius: PMCCCorners.buttonRadius,
+                                ),
+                                child: const Text(
+                                  'Sign In',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13.5,
+                                    color: PMCCColors.cleanWhite,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const RegisterScreen(),
+                                    ),
+                                  );
+                                },
+                                borderRadius: PMCCCorners.buttonRadius,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 10),
+                                  child: Text(
+                                    'Create Account',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13.5,
+                                      color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
 
                       // Email
                       TextFormField(

@@ -74,23 +74,23 @@ class _BibleSearchScreenState extends ConsumerState<BibleSearchScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: const Color(0xEE240A3C),
+          backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
           title: TextField(
             controller: _controller,
             autofocus: true,
-            style: const TextStyle(color: PMCCColors.cleanWhite),
+            style: TextStyle(color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
             onChanged: (val) {
               ref.read(bibleSearchQueryProvider.notifier).state = val;
             },
             decoration: InputDecoration(
               hintText: 'Search scripture ($translation)...',
-              hintStyle: const TextStyle(color: PMCCColors.softLavender),
+              hintStyle: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
               suffixIcon: query.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.clear, color: PMCCColors.cleanWhite),
+                      icon: Icon(Icons.clear, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
                       onPressed: () {
                         _controller.clear();
                         ref.read(bibleSearchQueryProvider.notifier).state = '';
@@ -108,7 +108,7 @@ class _BibleSearchScreenState extends ConsumerState<BibleSearchScreen> {
                     Icon(
                       Icons.search_rounded,
                       size: 64,
-                      color: isDark ? PMCCColors.softLavender.withValues(alpha: 0.4) : PMCCColors.royalMagenta.withValues(alpha: 0.4),
+                      color: isDark ? PMCCColors.softLavender.withValues(alpha: 0.4) : PMCCColors.brandPurple.withValues(alpha: 0.4),
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -150,15 +150,23 @@ class _BibleSearchScreenState extends ConsumerState<BibleSearchScreen> {
                           ref.read(userHistoryProvider.notifier).addHistory(book, verse.chapter);
                           Navigator.pop(context);
                         },
+                        borderRadius: PMCCCorners.cardRadius,
                         child: Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
                             color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-                            borderRadius: BorderRadius.zero,
+                            borderRadius: PMCCCorners.cardRadius,
                             border: Border.all(
                               color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                              width: 1.5,
+                              width: 1,
                             ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: PMCCColors.deepAubergine.withValues(alpha: isDark ? 0.2 : 0.04),
+                                blurRadius: 6,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,22 +178,20 @@ class _BibleSearchScreenState extends ConsumerState<BibleSearchScreen> {
                                     '${verse.bookName} ${verse.chapter}:${verse.verse}',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta,
+                                      color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                                       fontSize: 15,
                                     ),
                                   ),
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                     decoration: BoxDecoration(
-                                      color: isDark
-                                          ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
-                                          : PMCCColors.royalMagenta.withValues(alpha: 0.15),
-                                      borderRadius: BorderRadius.zero,
+                                      color: PMCCColors.brandPurple.withValues(alpha: 0.12),
+                                      borderRadius: PMCCCorners.badgeRadius,
                                     ),
                                     child: Text(
                                       verse.translation,
-                                      style: TextStyle(
-                                        color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta,
+                                      style: const TextStyle(
+                                        color: PMCCColors.brandPurple,
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
                                       ),

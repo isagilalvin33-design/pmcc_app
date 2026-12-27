@@ -25,7 +25,7 @@ class ProfileScreen extends ConsumerWidget {
       builder: (context) => AlertDialog(
         backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: PMCCCorners.dialogRadius,
           side: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
         ),
         title: Text('Edit Member Profile', style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary, fontWeight: FontWeight.bold)),
@@ -39,7 +39,7 @@ class ProfileScreen extends ConsumerWidget {
                 labelText: 'Full Name',
                 labelStyle: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.inputRadius,
                   borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
                 ),
               ),
@@ -52,7 +52,7 @@ class ProfileScreen extends ConsumerWidget {
                 labelText: 'Phone Number',
                 labelStyle: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.inputRadius,
                   borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
                 ),
               ),
@@ -78,7 +78,7 @@ class ProfileScreen extends ConsumerWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
               foregroundColor: PMCCColors.cleanWhite,
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+              shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
             ),
             child: const Text('Save', style: TextStyle(color: PMCCColors.cleanWhite, fontWeight: FontWeight.bold)),
           ),
@@ -110,7 +110,7 @@ class ProfileScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.cardRadius,
                   border: Border.all(
                     color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
                     width: 1.5,
@@ -164,7 +164,7 @@ class ProfileScreen extends ConsumerWidget {
                         color: user.isGuest
                             ? (isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender)
                             : PMCCColors.warmGold.withValues(alpha: 0.25),
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.badgeRadius,
                       ),
                       child: Text(
                         user.memberRole.toUpperCase(),
@@ -192,7 +192,7 @@ class ProfileScreen extends ConsumerWidget {
                             backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
                             foregroundColor: PMCCColors.cleanWhite,
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                            shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                           ),
                           icon: const Icon(Icons.login_rounded, color: PMCCColors.cleanWhite),
                           label: const Text('Sign In / Register Account', style: TextStyle(color: PMCCColors.cleanWhite, fontWeight: FontWeight.bold)),
@@ -209,7 +209,7 @@ class ProfileScreen extends ConsumerWidget {
                         ),
                         style: TextButton.styleFrom(
                           foregroundColor: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta,
-                          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                          shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                         ),
                         icon: Icon(Icons.edit_outlined, size: 16, color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta),
                         label: Text('Edit Details', style: TextStyle(color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta, fontWeight: FontWeight.bold)),
@@ -315,8 +315,8 @@ class ProfileScreen extends ConsumerWidget {
                   showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: PMCCCorners.sheetRadius,
                     ),
                     builder: (_) => const AboutChurchSheet(),
                   );
@@ -349,7 +349,7 @@ class ProfileScreen extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       side: const BorderSide(color: PMCCColors.red, width: 1.5),
                       foregroundColor: PMCCColors.red,
-                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                      shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                     ),
                     icon: const Icon(Icons.logout_rounded, color: PMCCColors.red),
                     label: const Text('Sign Out', style: TextStyle(color: PMCCColors.red, fontWeight: FontWeight.bold)),

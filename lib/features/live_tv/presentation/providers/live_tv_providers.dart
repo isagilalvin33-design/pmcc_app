@@ -10,12 +10,12 @@ final currentLiveBroadcastProvider = Provider<LiveBroadcastInfo>((ref) {
     id: 'live_tv_main',
     title: 'The Great End-Time Harvest & Spiritual Readiness',
     speaker: 'Bishop Arsenio T. Ferriol',
-    eventName: 'PMCC 4th Watch Sunday International Service',
+    eventName: 'PMCC Sunday International Service',
     streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     viewerCount: 14892,
     isLive: true,
     startTime: 'Started at 9:00 AM PST',
-    description: 'Join thousands of believers across the globe in power-packed worship, prophetic word, and miraculous deliverance ministered by the Apostle of the 4th Watch.',
+    description: 'Join thousands of believers across the globe in power-packed worship, prophetic word, and miraculous deliverance ministered by the Apostle of PMCC.',
   );
 });
 
@@ -39,7 +39,7 @@ final upcomingScheduleProvider = Provider<List<UpcomingLiveSchedule>>((ref) {
     ),
     UpcomingLiveSchedule(
       id: 'up_3',
-      title: 'Global 4th Watch International Youth Summit',
+      title: 'Global International Youth Summit',
       date: 'Next Saturday',
       time: '02:00 PM PST',
       speaker: 'Bishop Arsenio T. Ferriol',

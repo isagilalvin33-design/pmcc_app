@@ -53,7 +53,7 @@ class EventsScreen extends ConsumerWidget {
                               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                               decoration: BoxDecoration(
                                 color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-                                borderRadius: BorderRadius.zero,
+                                borderRadius: PMCCCorners.cardRadius,
                                 border: Border.all(
                                   color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
                                   width: 1.5,
@@ -77,7 +77,7 @@ class EventsScreen extends ConsumerWidget {
                                     subtitle: featuredEvent.location,
                                     category: 'FEATURED EVENT',
                                     icon: Icons.event_available_rounded,
-                                    borderRadius: BorderRadius.zero,
+                                    borderRadius: PMCCCorners.cardRadius,
                                     overlayGradient: const LinearGradient(
                                       colors: [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
                                       begin: Alignment.topLeft,
@@ -93,9 +93,9 @@ class EventsScreen extends ConsumerWidget {
                                           children: [
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                              decoration: const BoxDecoration(
+                                              decoration: BoxDecoration(
                                                 color: PMCCColors.warmGold,
-                                                borderRadius: BorderRadius.zero,
+                                                borderRadius: PMCCCorners.badgeRadius,
                                               ),
                                               child: const Text(
                                                 'FEATURED UPCOMING EVENT',
@@ -165,7 +165,7 @@ class EventsScreen extends ConsumerWidget {
                                               backgroundColor: PMCCColors.warmGold,
                                               foregroundColor: PMCCColors.deepAubergine,
                                               padding: const EdgeInsets.symmetric(vertical: 14),
-                                              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                                              shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                                             ),
                                             icon: const Icon(Icons.add_alert_rounded, size: 18, color: PMCCColors.deepAubergine),
                                             label: const Text('Add to Calendar & Set Reminder', style: TextStyle(fontWeight: FontWeight.bold, color: PMCCColors.deepAubergine)),

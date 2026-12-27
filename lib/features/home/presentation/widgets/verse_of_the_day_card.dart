@@ -21,7 +21,7 @@ class VerseOfTheDayCard extends ConsumerWidget {
   }
 
   void _shareVerse(VerseOfTheDay vod) {
-    final textToShare = '"${vod.text}" - ${vod.reference} (${vod.translation})\nPMCC Official Mobile App';
+    final textToShare = '"${vod.text}" - ${vod.reference} (${vod.translation})\nPMCC App';
     Share.share(textToShare);
   }
 

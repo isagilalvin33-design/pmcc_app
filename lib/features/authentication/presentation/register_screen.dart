@@ -5,6 +5,7 @@ import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
 import '../../../shared/widgets/pmcc_logo_widget.dart';
 import 'providers/auth_providers.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -19,8 +20,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
   bool _isLoading = false;
   bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
 
   @override
   void dispose() {
@@ -28,6 +31,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     _emailController.dispose();
     _phoneController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -35,7 +39,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
-    final success = await ref.read(authProvider.notifier).signUpWithEmail(
+    final errorMsg = await ref.read(authProvider.notifier).signUpWithEmail(
           fullName: _nameController.text.trim(),
           email: _emailController.text.trim(),
           password: _passwordController.text,
@@ -44,19 +48,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     setState(() => _isLoading = false);
 
     if (mounted) {
-      if (success) {
+      if (errorMsg == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Account created! Welcome to PMCC.'),
+            content: Text('Account created successfully! Welcome to PMCC.'),
             backgroundColor: PMCCColors.deepAubergine,
           ),
         );
-        Navigator.pop(context); // back from Register
-        Navigator.pop(context); // back from Login
+        Navigator.pop(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Registration failed. Please try again.'),
+          SnackBar(
+            content: Text(errorMsg.isNotEmpty ? errorMsg : 'Registration failed. Please try again.'),
             backgroundColor: PMCCColors.red,
           ),
         );
@@ -114,7 +117,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Official Mobile App',
+                        'PMCC Mobile',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? PMCCColors.textDarkSecondary : PMCCColors.textSecondary),
                       ),
@@ -125,6 +128,63 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
+                      // Tab Switcher between Sign In and Create Account
+                      Container(
+                        decoration: BoxDecoration(
+                          color: isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender,
+                          borderRadius: PMCCCorners.buttonRadius,
+                        ),
+                        padding: const EdgeInsets.all(4),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => LoginScreen(),
+                                    ),
+                                  );
+                                },
+                                borderRadius: PMCCCorners.buttonRadius,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 10),
+                                  child: Text(
+                                    'Sign In',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13.5,
+                                      color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(vertical: 10),
+                                decoration: BoxDecoration(
+                                  color: PMCCColors.brandPurple,
+                                  borderRadius: PMCCCorners.buttonRadius,
+                                ),
+                                child: const Text(
+                                  'Create Account',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13.5,
+                                    color: PMCCColors.cleanWhite,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -246,6 +306,45 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           return null;
                         },
                       ),
+                      const SizedBox(height: 16),
+
+                      // Confirm Password
+                      TextFormField(
+                        controller: _confirmPasswordController,
+                        obscureText: _obscureConfirmPassword,
+                        decoration: InputDecoration(
+                          labelText: 'Confirm Password',
+                          prefixIcon: const Icon(Icons.lock_reset_rounded, color: PMCCColors.brandPurple),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureConfirmPassword ? Icons.visibility_off : Icons.visibility,
+                            ),
+                            onPressed: () {
+                              setState(() => _obscureConfirmPassword = !_obscureConfirmPassword);
+                            },
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: PMCCCorners.inputRadius,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: PMCCCorners.inputRadius,
+                            borderSide: const BorderSide(color: PMCCColors.borderLight, width: 1),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: PMCCCorners.inputRadius,
+                            borderSide: const BorderSide(color: PMCCColors.brandPurple, width: 2),
+                          ),
+                        ),
+                        validator: (val) {
+                          if (val == null || val.isEmpty) {
+                            return 'Please confirm your password';
+                          }
+                          if (val != _passwordController.text) {
+                            return 'Passwords do not match';
+                          }
+                          return null;
+                        },
+                      ),
                       const SizedBox(height: 28),
 
                       // Register Button
@@ -272,6 +371,30 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 'Create Account',
                                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                               ),
+                      ),
+                      const SizedBox(height: 18),
+
+                      // Already have account row
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Already have an account?', style: TextStyle(color: isDark ? PMCCColors.textDarkSecondary : PMCCColors.textBody)),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => LoginScreen(),
+                                ),
+                              );
+                            },
+                            style: TextButton.styleFrom(
+                              foregroundColor: PMCCColors.brandPurple,
+                              shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
+                            ),
+                            child: const Text('Sign In', style: TextStyle(fontWeight: FontWeight.bold)),
+                          ),
+                        ],
                       ),
                     ],
                   ),

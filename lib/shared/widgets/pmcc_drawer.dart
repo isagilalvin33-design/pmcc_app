@@ -4,24 +4,27 @@ import '../../core/theme/pmcc_colors.dart';
 import '../../core/theme/pmcc_theme.dart';
 import '../../features/authentication/presentation/login_screen.dart';
 import '../../features/authentication/presentation/providers/auth_providers.dart';
-import '../../features/bible/presentation/bible_screen.dart';
 import '../../features/bible/presentation/widgets/my_bible_screen.dart';
 import '../../features/devotions/presentation/devotions_screen.dart';
 import '../../features/events/presentation/events_screen.dart';
-import '../../features/giving/presentation/giving_screen.dart';
 import '../../features/live_tv/presentation/live_tv_screen.dart';
+import '../../features/navigation/main_shell.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/prayer/presentation/prayer_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/profile/presentation/widgets/about_church_sheet.dart';
 import '../../features/radio/presentation/web_radio_screen.dart';
-import '../../features/sermons/presentation/sermon_library_screen.dart';
 import '../../features/testimonies/presentation/testimonies_screen.dart';
 import 'pmcc_app_background.dart';
 import 'pmcc_logo_widget.dart';
 
 class PMCCDrawer extends ConsumerWidget {
   const PMCCDrawer({super.key});
+
+  void _navigateToTab(BuildContext context, WidgetRef ref, int tabIndex) {
+    Navigator.pop(context); // Auto-close drawer
+    ref.read(activeTabProvider.notifier).state = tabIndex;
+  }
 
   void _closeAndNavigate(BuildContext context, Widget targetScreen) {
     Navigator.pop(context); // Auto-close drawer on item tap
@@ -124,7 +127,7 @@ class PMCCDrawer extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'PMCC Official Mobile Application',
+                'PMCC Mobile Application',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary,
@@ -233,7 +236,7 @@ class PMCCDrawer extends ConsumerWidget {
                               ),
                             ),
                             Text(
-                              'Official Mobile App',
+                              'PMCC Mobile',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -451,9 +454,9 @@ class PMCCDrawer extends ConsumerWidget {
                   ),
                   _buildMenuItem(
                     context,
-                    icon: Icons.favorite_rounded,
+                    icon: Icons.card_giftcard_rounded,
                     label: 'Giving & Tithes Portal',
-                    onTap: () => _closeAndNavigate(context, const GivingScreen()),
+                    onTap: () => _navigateToTab(context, ref, 3),
                     isDark: isDark,
                   ),
                   _buildMenuItem(
@@ -474,7 +477,7 @@ class PMCCDrawer extends ConsumerWidget {
                     context,
                     icon: Icons.ondemand_video_rounded,
                     label: 'Sermons Library',
-                    onTap: () => _closeAndNavigate(context, const SermonLibraryScreen()),
+                    onTap: () => _navigateToTab(context, ref, 1),
                     isDark: isDark,
                   ),
                   _buildMenuItem(
@@ -495,7 +498,7 @@ class PMCCDrawer extends ConsumerWidget {
                     context,
                     icon: Icons.menu_book_outlined,
                     label: 'Holy Bible',
-                    onTap: () => _closeAndNavigate(context, const BibleScreen()),
+                    onTap: () => _navigateToTab(context, ref, 4),
                     isDark: isDark,
                   ),
                   _buildMenuItem(
@@ -554,7 +557,7 @@ class PMCCDrawer extends ConsumerWidget {
                     onTap: () => _showInfoDialog(
                       context,
                       'PMCC Mobile App Info',
-                      'PMCC Official Mobile Application.\nVersion 1.0.0+1\n\nDesigned to bring daily spiritual nourishment, live streaming, fellowship, and prayer connection to saints worldwide.',
+                      'PMCC Mobile Application.\nVersion 1.0.0+1\n\nDesigned to bring daily spiritual nourishment, live streaming, fellowship, and prayer connection to saints worldwide.',
                     ),
                     isDark: isDark,
                   ),
@@ -609,28 +612,50 @@ class PMCCDrawer extends ConsumerWidget {
     required VoidCallback onTap,
     required bool isDark,
   }) {
-    return ListTile(
-      dense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-      leading: Icon(
-        icon,
-        color: isDark ? PMCCColors.softLavender : PMCCColors.deepAubergine,
-        size: 20,
-      ),
-      title: Text(
-        label,
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      child: Material(
+        color: isDark
+            ? PMCCColors.royalMagenta.withValues(alpha: 0.08)
+            : PMCCColors.paleLavender.withValues(alpha: 0.5),
+        borderRadius: PMCCCorners.cardRadius,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          dense: true,
+          shape: RoundedRectangleBorder(
+            borderRadius: PMCCCorners.cardRadius,
+          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+          leading: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: isDark
+                  ? PMCCColors.brandPurple.withValues(alpha: 0.2)
+                  : PMCCColors.softLavender.withValues(alpha: 0.6),
+              borderRadius: PMCCCorners.buttonRadius,
+            ),
+            child: Icon(
+              icon,
+              color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+              size: 18,
+            ),
+          ),
+          title: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary,
+            ),
+          ),
+          trailing: Icon(
+            Icons.chevron_right_rounded,
+            size: 18,
+            color: isDark ? PMCCColors.softLavender : PMCCColors.textSecondary,
+          ),
+          onTap: onTap,
         ),
       ),
-      trailing: Icon(
-        Icons.chevron_right_rounded,
-        size: 16,
-        color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
-      ),
-      onTap: onTap,
     );
   }
 }

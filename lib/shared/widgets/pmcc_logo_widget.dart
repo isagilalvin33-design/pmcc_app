@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/pmcc_colors.dart';
 
-/// Reusable PMCC Official Church Logo Widget.
+/// Reusable PMCC Church Logo Widget.
 /// Displays asset logo (`assets/images/logo.png`) with a custom vector fallback
-/// representing the official PMCC 4th Watch logo elements (flames, globe, dove, Bible, ISAIAH 45:6 banner).
+/// representing the official PMCC logo elements (flames, globe, dove, Bible, ISAIAH 45:6 banner).
 class PMCCLogoWidget extends StatelessWidget {
   final double size;
   final BoxFit fit;
@@ -99,7 +99,7 @@ class PMCCLogoWidget extends StatelessWidget {
           ),
         ),
         Text(
-          '4th WATCH',
+          'MOBILE',
           style: TextStyle(
             fontWeight: FontWeight.w800,
             fontSize: (size * 0.16).clamp(10.0, 16.0),

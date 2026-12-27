@@ -218,7 +218,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Online Giving & Tithes'), findsOneWidget);
-      expect(find.text('1. Select Purpose'), findsOneWidget);
+      expect(find.text('1. Select Currency'), findsOneWidget);
+      expect(find.text('2. Select Purpose'), findsOneWidget);
       expect(find.text('Tithe'), findsOneWidget);
       expect(find.text('MTN Mobile Money'), findsOneWidget);
     });

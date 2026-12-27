@@ -1,11 +1,11 @@
 {
-    "name": "PMCC - Official Mobile App",
+    "name": "PMCC Mobile",
     "short_name": "PMCC",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#240A3C",
     "theme_color": "#240A3C",
-    "description": "Official mobile application of PMCC.",
+    "description": "Mobile application of PMCC.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

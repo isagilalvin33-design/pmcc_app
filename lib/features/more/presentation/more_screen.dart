@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
+import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
 import '../../../shared/widgets/pmcc_logo_widget.dart';
 import '../../authentication/presentation/providers/auth_providers.dart';
 import '../../devotions/presentation/devotions_screen.dart';
 import '../../events/presentation/events_screen.dart';
-import '../../giving/presentation/giving_screen.dart';
+import '../../navigation/main_shell.dart';
 import '../../notifications/presentation/notifications_screen.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../profile/presentation/widgets/about_church_sheet.dart';
@@ -43,7 +44,7 @@ class MoreScreen extends ConsumerWidget {
                   MaterialPageRoute(builder: (_) => const ProfileScreen()),
                 );
               },
-              borderRadius: BorderRadius.zero,
+              borderRadius: PMCCCorners.cardRadius,
               child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
@@ -52,7 +53,7 @@ class MoreScreen extends ConsumerWidget {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.cardRadius,
                   border: Border.all(color: PMCCColors.softLavender, width: 1.5),
                   boxShadow: [
                     BoxShadow(
@@ -119,10 +120,8 @@ class MoreScreen extends ConsumerWidget {
               title: 'Giving & Tithes Portal',
               subtitle: 'Support tithes, offerings, building fund via Mobile Money & Card',
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const GivingScreen()),
-                );
+                ref.read(activeTabProvider.notifier).state = 3;
+                Navigator.of(context).popUntil((route) => route.isFirst);
               },
             ),
             _buildMoreOption(
@@ -174,8 +173,8 @@ class MoreScreen extends ConsumerWidget {
                 showModalBottomSheet(
                   context: context,
                   isScrollControlled: true,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: PMCCCorners.sheetRadius,
                   ),
                   builder: (_) => const AboutChurchSheet(),
                 );
@@ -217,7 +216,7 @@ class MoreScreen extends ConsumerWidget {
         color: isDark ? const Color(0xEE240A3C) : const Color(0xF0FFFFFF),
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: PMCCCorners.cardRadius,
           side: BorderSide(
             color: isDark
                 ? PMCCColors.royalMagenta.withValues(alpha: 0.2)

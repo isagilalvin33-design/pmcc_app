@@ -112,7 +112,7 @@ class HomeScreen extends ConsumerWidget {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                'Official Mobile App',
+                                'PMCC Mobile',
                                 style: TextStyle(
                                   color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                                   fontSize: 11,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
 import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
+import '../../../shared/widgets/pmcc_drawer.dart';
 import '../../../shared/widgets/pmcc_image_mockup.dart';
 import '../domain/models/sermon_model.dart';
 import 'providers/sermon_providers.dart';
@@ -52,8 +53,16 @@ class _SermonLibraryScreenState extends ConsumerState<SermonLibraryScreen> {
     return PMCCAppBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
+        drawer: const PMCCDrawer(),
         appBar: AppBar(
           backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
+          leading: Builder(
+            builder: (context) => IconButton(
+              icon: Icon(Icons.menu_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
+              tooltip: 'Side Navigation Menu',
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            ),
+          ),
           title: Row(
             children: [
               Icon(Icons.video_library_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),

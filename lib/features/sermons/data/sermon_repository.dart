@@ -1,21 +1,42 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart';
+import '../../../../core/supabase/supabase_config.dart';
 import '../domain/models/sermon_model.dart';
 
 class SermonRepository {
   Future<List<Sermon>> fetchSermonsFromSupabase() async {
-    try {
-      final client = Supabase.instance.client;
-      final List<dynamic> response = await client.from('sermons').select();
-      if (response.isNotEmpty) {
-        return response
-            .whereType<Map<String, dynamic>>()
-            .map((data) => Sermon.fromJson(data))
-            .toList();
+    final client = SupabaseConfig.client;
+    if (client != null) {
+      try {
+        final List<dynamic> response = await client
+            .from('sermons')
+            .select()
+            .order('created_at', ascending: false);
+
+        if (response.isNotEmpty) {
+          return response
+              .whereType<Map<String, dynamic>>()
+              .map((data) => Sermon.fromJson(data))
+              .toList();
+        }
+      } catch (e) {
+        debugPrint('Supabase fetch sermons error: $e');
       }
-    } catch (_) {
-      // Fallback to local pre-seeded dataset if Supabase is offline/uninitialized
     }
+    // Fallback to local pre-seeded dataset if Supabase is offline/empty
     return getSermons();
+  }
+
+  Future<void> incrementViewCount(String sermonId) async {
+    final client = SupabaseConfig.client;
+    if (client != null) {
+      try {
+        await client.rpc('increment_sermon_view_count', params: {
+          'p_sermon_id': sermonId,
+        });
+      } catch (e) {
+        debugPrint('Supabase increment sermon view count error: $e');
+      }
+    }
   }
 
   List<Sermon> getSermons() {
@@ -30,14 +51,14 @@ class SermonRepository {
         videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
         thumbnailUrl: 'https://picsum.photos/400/225?random=101',
         transcript: '''
-[00:00] Welcome to our Sunday International Service. Today we examine the apostolic mandate of the 4th Watch.
+[00:00] Welcome to our Sunday International Service. Today we examine our apostolic mandate.
 [05:30] Joel 2:28 promises that in the last days, God will pour out His Spirit upon all flesh.
 [14:20] Spiritual readiness requires steadfastness in prayer, holiness of lifestyle, and continuous commitment to global evangelism.
 [30:00] Breakthrough comes through unshakeable faith in Jesus Christ, the Chief Cornerstone. Amen.
 ''',
         notes: '''
 Key Points:
-1. The 4th Watch signifies the final hour of darkness before the glorious dawn of Christ's return.
+1. The midnight hour signifies the final hour of darkness before the glorious dawn of Christ's return.
 2. End-time revival is accompanied by signs, wonders, and unshakeable truth.
 3. Every believer must put on the full armor of God (Ephesians 6:10-18).
 ''',
@@ -94,7 +115,7 @@ Healing Promises:
       ),
       Sermon(
         id: 'sermon_4',
-        title: 'The 4th Watch Midnight Prayer Breakthrough',
+        title: 'Midnight Prayer Breakthrough',
         pastor: 'Bishop Arsenio T. Ferriol',
         category: 'Prayer',
         duration: '52:00',
@@ -114,7 +135,7 @@ Prayer Focus:
 ''',
         viewCount: 22100,
         isFeatured: false,
-        series: 'Secrets of the 4th Watch',
+        series: 'Secrets of Faith',
       ),
       Sermon(
         id: 'sermon_5',

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../domain/models/bible_bookmark.dart';
 import '../../domain/models/bible_highlight.dart';
 import '../../domain/models/bible_note.dart';
@@ -42,7 +43,7 @@ class VerseActionToolbar extends ConsumerWidget {
       ..sort((a, b) => a.verse.compareTo(b.verse));
 
     final text = selectedList.map((v) => '${v.verse}. ${v.text}').join('\n');
-    final formatted = '$text\n— ${book.name} $chapter ($translation)\nPMCC 4th Watch App';
+    final formatted = '$text\n— ${book.name} $chapter ($translation)\nPMCC App';
 
     Share.share(formatted);
     ref.read(selectedVersesProvider.notifier).state = {};
@@ -122,8 +123,8 @@ class VerseActionToolbar extends ConsumerWidget {
         return AlertDialog(
           backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.zero,
-            side: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+            borderRadius: PMCCCorners.dialogRadius,
+            side: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
           ),
           title: Text(
             'Note for ${book.name} $chapter:$firstVerse',
@@ -145,9 +146,12 @@ class VerseActionToolbar extends ConsumerWidget {
                 decoration: InputDecoration(
                   hintText: 'Type your reflection or study note here...',
                   hintStyle: TextStyle(color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary),
+                  border: OutlineInputBorder(
+                    borderRadius: PMCCCorners.inputRadius,
+                  ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                    borderRadius: PMCCCorners.inputRadius,
+                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                   ),
                 ),
               ),
@@ -182,9 +186,9 @@ class VerseActionToolbar extends ConsumerWidget {
                 }
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                backgroundColor: PMCCColors.brandPurple,
                 foregroundColor: PMCCColors.cleanWhite,
-                shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
               ),
               child: const Text('Save Note', style: TextStyle(color: PMCCColors.cleanWhite, fontWeight: FontWeight.bold)),
             ),
@@ -202,18 +206,16 @@ class VerseActionToolbar extends ConsumerWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
+      margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: isDark ? PMCCColors.darkCard : PMCCColors.deepAubergine,
-        borderRadius: BorderRadius.zero,
-        border: const Border(
-          top: BorderSide(color: PMCCColors.softLavender, width: 1.5),
-        ),
+        color: isDark ? PMCCColors.darkCard : PMCCColors.brandPurple,
+        borderRadius: PMCCCorners.cardRadius,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
             blurRadius: 10,
-            offset: const Offset(0, -4),
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -269,7 +271,7 @@ class VerseActionToolbar extends ConsumerWidget {
           ),
           const Divider(color: PMCCColors.softLavender, height: 16),
 
-          // 4 Highlight Colors: Cyan, Gold, Orange, Blue
+          // 4 Highlight Colors
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

@@ -22,7 +22,7 @@ class PMCCApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp(
-      title: 'PMCC - Official Mobile App',
+      title: 'PMCC',
       debugShowCheckedModeBanner: false,
       theme: PMCCTheme.lightTheme,
       darkTheme: PMCCTheme.darkTheme,

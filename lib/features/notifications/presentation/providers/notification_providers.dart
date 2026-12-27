@@ -1,60 +1,57 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../data/notification_repository.dart';
 import '../../domain/models/notification_model.dart';
+import '../../../authentication/presentation/providers/auth_providers.dart';
+
+final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
+  return NotificationRepository();
+});
 
 final selectedNotificationCategoryProvider = StateProvider<String>((ref) => 'All');
 
+final supabaseNotificationsFutureProvider = FutureProvider<List<NotificationModel>>((ref) async {
+  final repo = ref.watch(notificationRepositoryProvider);
+  final user = ref.watch(authProvider);
+  final userId = user.isGuest ? null : user.id;
+  return await repo.fetchNotificationsFromSupabase(userId);
+});
+
 class NotificationsNotifier extends StateNotifier<List<NotificationModel>> {
-  NotificationsNotifier()
-      : super([
-          NotificationModel(
-            id: 'notif_1',
-            title: 'Sunday Celebration Service Live!',
-            body: 'Join Apostle Daniel Emaasit Osuret online or in-person for divine worship and Word.',
-            category: 'Service',
-            timestamp: DateTime.now().subtract(const Duration(minutes: 45)),
-            isRead: false,
-          ),
-          NotificationModel(
-            id: 'notif_2',
-            title: 'New Daily Devotional Available',
-            body: '"The Readiness of the Faithful Watchman" is ready for your morning quiet time.',
-            category: 'Devotional',
-            timestamp: DateTime.now().subtract(const Duration(hours: 3)),
-            isRead: false,
-          ),
-          NotificationModel(
-            id: 'notif_3',
-            title: 'Upcoming Global Prayer Summit',
-            body: 'Don\'t forget to set your calendar reminder for this Thursday\'s fasting summit.',
-            category: 'Event',
-            timestamp: DateTime.now().subtract(const Duration(days: 1)),
-            isRead: true,
-          ),
-          NotificationModel(
-            id: 'notif_4',
-            title: 'Welcome to PMCC 4th Watch App!',
-            body: 'Explore offline Bible, live streams, prayer wall, and daily devotions.',
-            category: 'General',
-            timestamp: DateTime.now().subtract(const Duration(days: 3)),
-            isRead: true,
-          ),
-        ]);
+  final NotificationRepository _repository;
+  final String? _userId;
+
+  NotificationsNotifier(this._repository, this._userId)
+      : super(_repository.getLocalNotifications()) {
+    _loadNotifications();
+  }
+
+  Future<void> _loadNotifications() async {
+    final list = await _repository.fetchNotificationsFromSupabase(_userId);
+    if (list.isNotEmpty) {
+      state = list;
+    }
+  }
 
   void markAsRead(String id) {
     state = [
       for (final n in state)
         if (n.id == id) n.copyWith(isRead: true) else n,
     ];
+    _repository.markAsRead(id);
   }
 
   void markAllAsRead() {
     state = [for (final n in state) n.copyWith(isRead: true)];
+    _repository.markAllAsRead(_userId);
   }
 }
 
 final notificationsProvider =
     StateNotifierProvider<NotificationsNotifier, List<NotificationModel>>((ref) {
-  return NotificationsNotifier();
+  final repo = ref.watch(notificationRepositoryProvider);
+  final user = ref.watch(authProvider);
+  final userId = user.isGuest ? null : user.id;
+  return NotificationsNotifier(repo, userId);
 });
 
 final filteredNotificationsProvider = Provider<List<NotificationModel>>((ref) {

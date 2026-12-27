@@ -51,7 +51,7 @@ final weeklyScheduleProvider = Provider<List<RadioProgram>>((ref) {
     ),
     RadioProgram(
       id: 'sch_4',
-      title: 'Youth 4th Watch Gospel Heat',
+      title: 'Youth Gospel Heat',
       presenter: 'Youth Ministry Team',
       timeSlot: '04:00 PM - 06:00 PM',
       dayOfWeek: 'Saturday',

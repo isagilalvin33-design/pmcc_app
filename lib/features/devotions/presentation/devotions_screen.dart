@@ -12,7 +12,7 @@ class DevotionsScreen extends ConsumerWidget {
 
   void _shareDevotion(BuildContext context, String title, String scripture, String text) {
     final shareText = '''
-PMCC 4th Watch Daily Devotional
+PMCC Daily Devotional
 $title
 
 Scripture: $scripture
@@ -20,7 +20,7 @@ Scripture: $scripture
 $text
 
 Author: Apostle Daniel Emaasit Osuret
-Shared via PMCC 4th Watch App
+Shared via PMCC App
 ''';
     try {
       Share.share(shareText);
@@ -71,7 +71,7 @@ Shared via PMCC 4th Watch App
                 width: double.infinity,
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.cardRadius,
                   boxShadow: [
                     BoxShadow(
                       color: PMCCColors.deepAubergine.withValues(alpha: 0.3),
@@ -81,14 +81,14 @@ Shared via PMCC 4th Watch App
                   ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.cardRadius,
                   child: Stack(
                     children: [
-                      const PMCCImageMockup(
+                      PMCCImageMockup(
                         height: 140,
                         width: double.infinity,
                         icon: Icons.menu_book_rounded,
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.cardRadius,
                         overlayGradient: LinearGradient(
                           colors: [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
                           begin: Alignment.topLeft,
@@ -178,7 +178,7 @@ Shared via PMCC 4th Watch App
                       onTap: () {
                         ref.read(selectedDevotionDateProvider.notifier).state = d;
                       },
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: PMCCCorners.buttonRadius,
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         width: 58,
@@ -186,7 +186,7 @@ Shared via PMCC 4th Watch App
                           color: isSelected
                               ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
                               : (isDark ? PMCCColors.darkCard : PMCCColors.paleLavender),
-                          borderRadius: BorderRadius.zero,
+                          borderRadius: PMCCCorners.buttonRadius,
                           border: Border.all(
                             color: isSelected
                                 ? PMCCColors.warmGold
@@ -234,7 +234,7 @@ Shared via PMCC 4th Watch App
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xEE240A3C) : const Color(0xF0FFFFFF),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.cardRadius,
                   border: Border.all(
                     color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
                     width: 1.5,
@@ -311,7 +311,7 @@ Shared via PMCC 4th Watch App
                         color: isDark
                             ? PMCCColors.darkBackground
                             : PMCCColors.softLavender.withValues(alpha: 0.5),
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.cardRadius,
                         border: Border.all(
                           color: isDark ? PMCCColors.borderDark : PMCCColors.borderLightEmphasis,
                           width: 1.5,
@@ -362,7 +362,7 @@ Shared via PMCC 4th Watch App
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: PMCCColors.warmGold.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.zero,
+                        borderRadius: PMCCCorners.cardRadius,
                         border: Border.all(
                           color: PMCCColors.warmGold,
                           width: 1.5,

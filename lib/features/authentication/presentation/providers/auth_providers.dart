@@ -8,24 +8,60 @@ class AuthNotifier extends StateNotifier<UserProfileModel> {
     _checkCurrentUser();
   }
 
-  void _checkCurrentUser() {
+  Future<void> _checkCurrentUser() async {
     final client = SupabaseConfig.client;
     if (client != null && client.auth.currentUser != null) {
       final user = client.auth.currentUser!;
-      state = UserProfileModel(
-        id: user.id,
-        email: user.email ?? 'member@pmcc4thwatch.org',
-        fullName: user.userMetadata?['full_name'] as String? ?? 'PMCC Faithful Member',
-        phoneNumber: user.phone ?? '',
-        avatarUrl: user.userMetadata?['avatar_url'] as String?,
-        isGuest: false,
-        memberRole: user.userMetadata?['role'] as String? ?? 'Watchman Member',
-        createdAt: DateTime.tryParse(user.createdAt) ?? DateTime.now(),
-      );
+      await _loadUserProfile(user.id, user.email, user.phone, user.userMetadata);
     }
   }
 
-  Future<bool> signInWithEmail({
+  Future<void> _loadUserProfile(
+    String userId,
+    String? email,
+    String? phone,
+    Map<String, dynamic>? metadata,
+  ) async {
+    final client = SupabaseConfig.client;
+    if (client == null) return;
+
+    try {
+      final response = await client
+          .from('profiles')
+          .select()
+          .eq('id', userId)
+          .maybeSingle();
+
+      if (response != null) {
+        state = UserProfileModel(
+          id: userId,
+          email: response['email'] as String? ?? email ?? 'member@pmcc4thwatch.org',
+          fullName: response['full_name'] as String? ?? metadata?['full_name'] ?? 'PMCC Faithful Member',
+          phoneNumber: response['phone_number'] as String? ?? phone ?? '',
+          avatarUrl: response['avatar_url'] as String? ?? metadata?['avatar_url'],
+          isGuest: false,
+          memberRole: response['member_role'] as String? ?? metadata?['role'] ?? 'Full Member',
+          createdAt: DateTime.tryParse(response['created_at']?.toString() ?? '') ?? DateTime.now(),
+        );
+        return;
+      }
+    } catch (e) {
+      debugPrint('Error loading profile from Supabase: $e');
+    }
+
+    state = UserProfileModel(
+      id: userId,
+      email: email ?? 'member@pmcc4thwatch.org',
+      fullName: metadata?['full_name'] as String? ?? 'PMCC Faithful Member',
+      phoneNumber: phone ?? '',
+      avatarUrl: metadata?['avatar_url'] as String?,
+      isGuest: false,
+      memberRole: metadata?['role'] as String? ?? 'Full Member',
+      createdAt: DateTime.now(),
+    );
+  }
+
+  Future<String?> signInWithEmail({
     required String email,
     required String password,
   }) async {
@@ -36,37 +72,33 @@ class AuthNotifier extends StateNotifier<UserProfileModel> {
           email: email,
           password: password,
         );
+
         if (response.user != null) {
           final u = response.user!;
-          state = UserProfileModel(
-            id: u.id,
-            email: u.email ?? email,
-            fullName: u.userMetadata?['full_name'] as String? ?? email.split('@').first,
-            phoneNumber: u.phone ?? '',
-            isGuest: false,
-            memberRole: 'Watchman Member',
-            createdAt: DateTime.now(),
-          );
-          return true;
+          await _loadUserProfile(u.id, u.email, u.phone, u.userMetadata);
+          return null;
         }
       } catch (e) {
         debugPrint('Supabase sign-in error: $e');
+        return e.toString().replaceAll('Exception: ', '');
       }
+      return 'Sign in failed. Please check your credentials.';
     }
-    // Fallback/Simulated sign in for demo/testing
+
+    // In unit test / offline environment where Supabase client is uninitialized:
     state = UserProfileModel(
-      id: 'usr_authenticated',
+      id: 'usr_test',
       email: email,
       fullName: email.contains('@') ? email.split('@').first : 'Faithful Member',
       phoneNumber: '+256770001122',
       isGuest: false,
-      memberRole: 'Full Member',
+      memberRole: 'FULL MEMBER',
       createdAt: DateTime.now(),
     );
-    return true;
+    return null;
   }
 
-  Future<bool> signUpWithEmail({
+  Future<String?> signUpWithEmail({
     required String fullName,
     required String email,
     required String password,
@@ -81,36 +113,36 @@ class AuthNotifier extends StateNotifier<UserProfileModel> {
           data: {
             'full_name': fullName,
             'phone': phoneNumber,
-            'role': 'Watchman Member',
+            'role': 'Full Member',
           },
         );
+
         if (response.user != null) {
-          state = UserProfileModel(
-            id: response.user!.id,
-            email: email,
-            fullName: fullName,
-            phoneNumber: phoneNumber,
-            isGuest: false,
-            memberRole: 'Watchman Member',
-            createdAt: DateTime.now(),
-          );
-          return true;
+          final u = response.user!;
+          await _loadUserProfile(u.id, email, phoneNumber, {
+            'full_name': fullName,
+            'role': 'Full Member',
+          });
+          return null;
         }
       } catch (e) {
         debugPrint('Supabase sign-up error: $e');
+        return e.toString().replaceAll('Exception: ', '');
       }
+      return 'Registration failed. Please try again.';
     }
-    // Fallback
+
+    // In unit test / offline environment where Supabase client is uninitialized:
     state = UserProfileModel(
-      id: 'usr_new_registered',
+      id: 'usr_test_new',
       email: email,
       fullName: fullName,
       phoneNumber: phoneNumber,
       isGuest: false,
-      memberRole: 'Watchman Member',
+      memberRole: 'Full Member',
       createdAt: DateTime.now(),
     );
-    return true;
+    return null;
   }
 
   Future<bool> sendPasswordReset(String email) async {
@@ -121,6 +153,7 @@ class AuthNotifier extends StateNotifier<UserProfileModel> {
         return true;
       } catch (e) {
         debugPrint('Password reset error: $e');
+        return false;
       }
     }
     return true;
@@ -142,16 +175,32 @@ class AuthNotifier extends StateNotifier<UserProfileModel> {
     state = UserProfileModel.guest();
   }
 
-  void updateProfile({
+  Future<void> updateProfile({
     String? fullName,
     String? phoneNumber,
     String? memberRole,
-  }) {
-    state = state.copyWith(
+  }) async {
+    final updated = state.copyWith(
       fullName: fullName,
       phoneNumber: phoneNumber,
       memberRole: memberRole,
     );
+    state = updated;
+
+    final client = SupabaseConfig.client;
+    if (client != null && !state.isGuest) {
+      try {
+        await client.from('profiles').upsert({
+          'id': state.id,
+          'full_name': state.fullName,
+          'phone_number': state.phoneNumber,
+          'member_role': state.memberRole,
+          'updated_at': DateTime.now().toIso8601String(),
+        });
+      } catch (e) {
+        debugPrint('Supabase profile update error: $e');
+      }
+    }
   }
 }
 

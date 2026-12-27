@@ -103,7 +103,7 @@ final featuredSermonsProvider = Provider<List<SermonModel>>((ref) {
     ),
     SermonModel(
       id: 'sermon_3',
-      title: 'The Great Commission in the 4th Watch',
+      title: 'The Great Commission',
       speaker: 'Pastor Samuel Ferriol',
       date: 'International Convention',
       duration: '52 mins',
@@ -119,7 +119,7 @@ final upcomingEventsProvider = Provider<List<EventModel>>((ref) {
   return [
     EventModel(
       id: 'ev_1',
-      title: 'Global 4th Watch Prayer & Fasting Summit',
+      title: 'Global Prayer & Fasting Summit',
       date: DateTime.now().add(const Duration(days: 3)),
       time: '6:00 AM - 12:00 PM',
       location: 'PMCC International Cathedral & Online',

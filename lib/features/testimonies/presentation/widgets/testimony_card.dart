@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/pmcc_colors.dart';
+import '../../../../core/theme/pmcc_theme.dart';
 import '../../domain/models/testimony_model.dart';
 import 'testimony_detail_sheet.dart';
 
@@ -15,8 +16,8 @@ class TestimonyCard extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: PMCCCorners.sheetRadius,
       ),
       builder: (context) => TestimonyDetailSheet(testimony: testimony),
     );
@@ -31,7 +32,7 @@ class TestimonyCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.cardRadius,
         border: Border.all(
           color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
           width: 1.5,
@@ -55,7 +56,7 @@ class TestimonyCard extends StatelessWidget {
                   color: isDark
                       ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
                       : PMCCColors.royalMagenta.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
                 child: Text(
                   testimony.category.toUpperCase(),
@@ -123,7 +124,7 @@ class TestimonyCard extends StatelessWidget {
               ),
               TextButton.icon(
                 onPressed: () => _openDetail(context),
-                style: TextButton.styleFrom(shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero)),
+                style: TextButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius)),
                 icon: Icon(Icons.auto_stories_rounded, size: 16, color: isDark ? PMCCColors.softLavender : PMCCColors.royalMagenta),
                 label: Text(
                   'Read Full',

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/pmcc_colors.dart';
 import '../../../core/theme/pmcc_theme.dart';
 import '../../../shared/widgets/pmcc_app_background.dart';
+import '../../../shared/widgets/pmcc_drawer.dart';
 import 'providers/giving_providers.dart';
 import 'widgets/payment_confirmation_dialog.dart';
 
@@ -19,6 +20,21 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
   final _cardNumberController = TextEditingController();
   final _cardExpiryController = TextEditingController();
   final _cardCvcController = TextEditingController();
+
+  final List<String> _quickCurrencies = ['UGX', 'USD', 'KES', 'EUR', 'GBP', 'PHP'];
+  final List<String> _allCurrencies = [
+    'UGX',
+    'USD',
+    'KES',
+    'EUR',
+    'GBP',
+    'PHP',
+    'CAD',
+    'AUD',
+    'NGN',
+    'GHS',
+    'ZAR',
+  ];
 
   @override
   void dispose() {
@@ -54,19 +70,69 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
     );
   }
 
+  List<double> _getPresetAmounts(String currency) {
+    if (currency == 'UGX') {
+      return [10000.0, 50000.0, 100000.0];
+    } else if (currency == 'KES' || currency == 'PHP') {
+      return [500.0, 1000.0, 5000.0];
+    } else if (currency == 'NGN') {
+      return [2000.0, 5000.0, 10000.0];
+    } else if (currency == 'GHS' || currency == 'ZAR') {
+      return [50.0, 100.0, 500.0];
+    } else {
+      return [10.0, 50.0, 100.0];
+    }
+  }
+
+  String _getCurrencyFullName(String curr) {
+    switch (curr) {
+      case 'UGX':
+        return 'Ugandan Shilling (UGX)';
+      case 'USD':
+        return 'US Dollar (\$)';
+      case 'KES':
+        return 'Kenyan Shilling (KSh)';
+      case 'EUR':
+        return 'Euro (€)';
+      case 'GBP':
+        return 'British Pound (£)';
+      case 'PHP':
+        return 'Philippine Peso (₱)';
+      case 'CAD':
+        return 'Canadian Dollar (CA\$)';
+      case 'AUD':
+        return 'Australian Dollar (A\$)';
+      case 'NGN':
+        return 'Nigerian Naira (₦)';
+      case 'GHS':
+        return 'Ghanaian Cedi (GH₵)';
+      case 'ZAR':
+        return 'South African Rand (R)';
+      default:
+        return curr;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final givingState = ref.watch(givingProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final presetAmounts = [10.0, 50.0, 100.0];
+    final presetAmounts = _getPresetAmounts(givingState.selectedCurrency);
 
     return PMCCAppBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
+        drawer: const PMCCDrawer(),
         appBar: AppBar(
-          backgroundColor: const Color(0xEE240A3C),
-          title: const Text('Online Giving & Tithes', style: TextStyle(fontWeight: FontWeight.bold, color: PMCCColors.cleanWhite)),
+          backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
+          leading: Builder(
+            builder: (context) => IconButton(
+              icon: Icon(Icons.menu_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
+              tooltip: 'Side Navigation Menu',
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            ),
+          ),
+          title: Text('Online Giving & Tithes', style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary)),
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -78,16 +144,17 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
+                  gradient: LinearGradient(
+                    colors: isDark
+                        ? [PMCCColors.deepAubergine, PMCCColors.royalMagenta]
+                        : [PMCCColors.brandPurple, PMCCColors.royalMagenta],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.zero,
-                  border: Border.all(color: PMCCColors.softLavender, width: 1.5),
+                  borderRadius: PMCCCorners.cardRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: PMCCColors.deepAubergine.withValues(alpha: 0.3),
+                      color: PMCCColors.brandPurple.withValues(alpha: 0.2),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -125,12 +192,135 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
               ),
               const SizedBox(height: 28),
 
-              // 1. Select Giving Purpose
+              // 1. Select Currency
               Text(
-                '1. Select Purpose',
+                '1. Select Currency',
                 style: PMCCTypography.inspirational(
                   fontSize: 16,
-                  color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                  color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
+                  borderRadius: PMCCCorners.cardRadius,
+                  border: Border.all(
+                    color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                    width: 1,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.monetization_on_outlined,
+                          size: 20,
+                          color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Active Currency: ${givingState.currencyName}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.5,
+                              color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      initialValue: givingState.selectedCurrency,
+                      isExpanded: true,
+                      dropdownColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
+                      style: TextStyle(
+                        color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      decoration: InputDecoration(
+                        labelText: 'Choose Currency',
+                        labelStyle: TextStyle(color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        border: OutlineInputBorder(borderRadius: PMCCCorners.inputRadius),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: PMCCCorners.inputRadius,
+                          borderSide: BorderSide(
+                            color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                          ),
+                        ),
+                      ),
+                      items: _allCurrencies.map((curr) {
+                        return DropdownMenuItem<String>(
+                          value: curr,
+                          child: Text('$curr - ${_getCurrencyFullName(curr)}'),
+                        );
+                      }).toList(),
+                      onChanged: (newCurr) {
+                        if (newCurr != null) {
+                          _customAmountController.clear();
+                          ref.read(givingProvider.notifier).setCurrency(newCurr);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Quick Select:',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _quickCurrencies.map((curr) {
+                        final isSelected = givingState.selectedCurrency == curr;
+                        return ChoiceChip(
+                          label: Text(curr),
+                          selected: isSelected,
+                          selectedColor: PMCCColors.brandPurple,
+                          backgroundColor: isDark ? PMCCColors.darkSurface : PMCCColors.paleLavender,
+                          shape: RoundedRectangleBorder(borderRadius: PMCCCorners.badgeRadius),
+                          side: BorderSide(
+                            color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
+                            width: 1,
+                          ),
+                          labelStyle: TextStyle(
+                            color: isSelected
+                                ? PMCCColors.cleanWhite
+                                : (isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
+                            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                            fontSize: 12.5,
+                          ),
+                          onSelected: (selected) {
+                            if (selected) {
+                              _customAmountController.clear();
+                              ref.read(givingProvider.notifier).setCurrency(curr);
+                            }
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 28),
+
+              // 2. Select Giving Purpose
+              Text(
+                '2. Select Purpose',
+                style: PMCCTypography.inspirational(
+                  fontSize: 16,
+                  color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                 ),
               ),
               const SizedBox(height: 12),
@@ -157,12 +347,12 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                   return ChoiceChip(
                     label: Text(title),
                     selected: isSelected,
-                    selectedColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                    selectedColor: PMCCColors.brandPurple,
                     backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.paleLavender,
-                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    shape: RoundedRectangleBorder(borderRadius: PMCCCorners.badgeRadius),
                     side: BorderSide(
                       color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                      width: 1.5,
+                      width: 1,
                     ),
                     labelStyle: TextStyle(
                       color: isSelected ? PMCCColors.cleanWhite : (isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
@@ -176,20 +366,21 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
               ),
               const SizedBox(height: 28),
 
-              // 2. Select Amount
+              // 3. Select Amount
               Text(
-                '2. Select Amount (USD)',
+                '3. Select Amount (${givingState.selectedCurrency})',
                 style: PMCCTypography.inspirational(
                   fontSize: 16,
-                  color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                  color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Row(
                 children: [
                   ...presetAmounts.map((amt) {
                     final isSelected =
                         !givingState.isCustomAmount && givingState.selectedAmount == amt;
+                    final displayAmt = amt >= 1000 ? '${amt.toInt() ~/ 1000}k' : '${amt.toInt()}';
                     return Expanded(
                       child: Container(
                         margin: const EdgeInsets.only(right: 8),
@@ -201,22 +392,22 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             backgroundColor: isSelected
-                                ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
+                                ? PMCCColors.brandPurple
                                 : (isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite),
                             side: BorderSide(
                               color: isSelected
-                                  ? (isDark ? PMCCColors.borderDarkEmphasis : PMCCColors.deepAubergine)
+                                  ? PMCCColors.brandPurple
                                   : (isDark ? PMCCColors.borderDark : PMCCColors.borderLight),
-                              width: 1.5,
+                              width: 1,
                             ),
-                            shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.zero,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: PMCCCorners.buttonRadius,
                             ),
                           ),
                           child: Text(
-                            '\$${amt.toInt()}',
+                            '${givingState.currencySymbol}$displayAmt',
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 15,
                               fontWeight: FontWeight.bold,
                               color: isSelected
                                   ? PMCCColors.cleanWhite
@@ -237,15 +428,22 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                 keyboardType: TextInputType.number,
                 style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
                 decoration: InputDecoration(
-                  labelText: 'Custom Amount (\$)',
-                  prefixIcon: Icon(Icons.attach_money_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                  labelText: 'Custom Amount (${givingState.selectedCurrency})',
+                  prefixText: givingState.currencySymbol,
+                  prefixStyle: TextStyle(
+                    color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: PMCCCorners.inputRadius,
+                  ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                    borderRadius: PMCCCorners.inputRadius,
+                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: isDark ? PMCCColors.borderDarkEmphasis : PMCCColors.royalMagenta, width: 2.0),
+                    borderRadius: PMCCCorners.inputRadius,
+                    borderSide: const BorderSide(color: PMCCColors.brandPurple, width: 2.0),
                   ),
                 ),
                 onChanged: (val) {
@@ -262,7 +460,7 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                 '3. Payment Method',
                 style: PMCCTypography.inspirational(
                   fontSize: 16,
-                  color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                  color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                 ),
               ),
               const SizedBox(height: 12),
@@ -286,7 +484,7 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                     method: PaymentMethod.creditCard,
                     label: 'Card',
                     icon: Icons.credit_card_rounded,
-                    accentColor: PMCCColors.royalMagenta,
+                    accentColor: PMCCColors.brandPurple,
                   ),
                 ],
               ),
@@ -296,11 +494,11 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: isDark ? PMCCColors.darkCard : PMCCColors.paleLavender,
-                  borderRadius: BorderRadius.zero,
+                  color: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
+                  borderRadius: PMCCCorners.cardRadius,
                   border: Border.all(
                     color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                    width: 1.5,
+                    width: 1,
                   ),
                 ),
                 child: Column(
@@ -309,7 +507,7 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                     Row(
                       children: [
                         Icon(Icons.info_outline_rounded,
-                            size: 18, color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine),
+                            size: 18, color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple),
                         const SizedBox(width: 8),
                         Text(
                           givingState.paymentMethod == PaymentMethod.creditCard
@@ -318,14 +516,14 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 13,
-                            color: isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine,
+                            color: isDark ? PMCCColors.warmGold : PMCCColors.brandPurple,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Merchant ID: PMCC 4th Watch (PMCC01)\n'
+                      'Merchant ID: PMCC Church (PMCC01)\n'
                       'Merchant USSD: ${givingState.ussdMerchantCode}',
                       style: TextStyle(
                         fontSize: 12.5,
@@ -341,10 +539,13 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                         style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
                         decoration: InputDecoration(
                           labelText: 'Registered Mobile Money Number',
-                          prefixIcon: Icon(Icons.phone_outlined, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                          prefixIcon: const Icon(Icons.phone_outlined, color: PMCCColors.brandPurple),
+                          border: OutlineInputBorder(
+                            borderRadius: PMCCCorners.inputRadius,
+                          ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.zero,
-                            borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                            borderRadius: PMCCCorners.inputRadius,
+                            borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                           ),
                         ),
                       )
@@ -355,10 +556,13 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                         style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
                         decoration: InputDecoration(
                           labelText: 'Card Number',
-                          prefixIcon: Icon(Icons.credit_card_outlined, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta),
+                          prefixIcon: const Icon(Icons.credit_card_outlined, color: PMCCColors.brandPurple),
+                          border: OutlineInputBorder(
+                            borderRadius: PMCCCorners.inputRadius,
+                          ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.zero,
-                            borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                            borderRadius: PMCCCorners.inputRadius,
+                            borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                           ),
                         ),
                       ),
@@ -371,9 +575,12 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                               style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
                               decoration: InputDecoration(
                                 labelText: 'MM/YY',
+                                border: OutlineInputBorder(
+                                  borderRadius: PMCCCorners.inputRadius,
+                                ),
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.zero,
-                                  borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                                  borderRadius: PMCCCorners.inputRadius,
+                                  borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                                 ),
                               ),
                             ),
@@ -386,9 +593,12 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                               style: TextStyle(color: isDark ? PMCCColors.textDarkPrimary : PMCCColors.textPrimary),
                               decoration: InputDecoration(
                                 labelText: 'CVC',
+                                border: OutlineInputBorder(
+                                  borderRadius: PMCCCorners.inputRadius,
+                                ),
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.zero,
-                                  borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1.5),
+                                  borderRadius: PMCCCorners.inputRadius,
+                                  borderSide: BorderSide(color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight, width: 1),
                                 ),
                               ),
                             ),
@@ -407,21 +617,21 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
                 child: ElevatedButton.icon(
                   onPressed: _submitGiving,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                    backgroundColor: PMCCColors.brandPurple,
                     foregroundColor: PMCCColors.cleanWhite,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: PMCCCorners.buttonRadius,
                     ),
                   ),
                   icon: const Icon(Icons.lock_outline_rounded, size: 18, color: PMCCColors.cleanWhite),
                   label: Text(
-                    'Give \$${givingState.totalAmount.toStringAsFixed(2)} Now',
+                    'Give ${givingState.formattedTotal} Now',
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: PMCCColors.cleanWhite),
                   ),
                 ),
               ),
-              const SizedBox(height: 48),
+              const SizedBox(height: 80),
             ],
           ),
         ),
@@ -444,26 +654,26 @@ class _GivingScreenState extends ConsumerState<GivingScreen> {
         onTap: () {
           ref.read(givingProvider.notifier).setPaymentMethod(method);
         },
-        borderRadius: BorderRadius.zero,
+        borderRadius: PMCCCorners.buttonRadius,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
           decoration: BoxDecoration(
             color: isSelected
-                ? (isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine)
+                ? PMCCColors.brandPurple
                 : (isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite),
-            borderRadius: BorderRadius.zero,
+            borderRadius: PMCCCorners.buttonRadius,
             border: Border.all(
               color: isSelected
-                  ? (isDark ? PMCCColors.borderDarkEmphasis : PMCCColors.deepAubergine)
+                  ? PMCCColors.brandPurple
                   : (isDark ? PMCCColors.borderDark : PMCCColors.borderLight),
-              width: 1.5,
+              width: 1,
             ),
           ),
           child: Column(
             children: [
               Icon(
                 icon,
-                color: isSelected ? PMCCColors.warmGold : (accentColor == PMCCColors.warmGold ? (isDark ? PMCCColors.warmGold : PMCCColors.deepAubergine) : accentColor),
+                color: isSelected ? PMCCColors.cleanWhite : PMCCColors.brandPurple,
                 size: 24,
               ),
               const SizedBox(height: 6),

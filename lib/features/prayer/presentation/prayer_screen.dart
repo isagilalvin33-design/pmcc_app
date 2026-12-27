@@ -14,8 +14,8 @@ class PrayerScreen extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: PMCCCorners.sheetRadius,
       ),
       builder: (context) => const SubmitPrayerSheet(),
     );
@@ -41,12 +41,12 @@ class PrayerScreen extends ConsumerWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: const Color(0xEE240A3C),
-          title: const Text('Prayer Wall', style: TextStyle(fontWeight: FontWeight.bold, color: PMCCColors.cleanWhite)),
+          backgroundColor: isDark ? const Color(0xEE240A3C) : PMCCColors.cleanWhite,
+          title: Text('Prayer Wall', style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary)),
           centerTitle: false,
           actions: [
             IconButton(
-              icon: const Icon(Icons.add_circle_outline_rounded, color: PMCCColors.cleanWhite),
+              icon: Icon(Icons.add_circle_outline_rounded, color: isDark ? PMCCColors.cleanWhite : PMCCColors.textPrimary),
               tooltip: 'Submit Prayer Request',
               onPressed: () => _openSubmitSheet(context),
             ),
@@ -60,16 +60,17 @@ class PrayerScreen extends ConsumerWidget {
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [PMCCColors.deepAubergine, PMCCColors.royalMagenta],
+                gradient: LinearGradient(
+                  colors: isDark
+                      ? [PMCCColors.deepAubergine, PMCCColors.royalMagenta]
+                      : [PMCCColors.brandPurple, PMCCColors.royalMagenta],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.zero,
-                border: Border.all(color: PMCCColors.softLavender, width: 1.5),
+                borderRadius: PMCCCorners.cardRadius,
                 boxShadow: [
                   BoxShadow(
-                    color: PMCCColors.deepAubergine.withValues(alpha: 0.3),
+                    color: PMCCColors.brandPurple.withValues(alpha: 0.2),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -129,29 +130,29 @@ class PrayerScreen extends ConsumerWidget {
                 decoration: InputDecoration(
                   hintText: 'Search prayer requests by name or topic...',
                   hintStyle: TextStyle(color: isDark ? PMCCColors.textDarkMuted : PMCCColors.textSecondary),
-                  prefixIcon: Icon(Icons.search_rounded, color: isDark ? PMCCColors.warmGold : PMCCColors.royalMagenta, size: 20),
+                  prefixIcon: Icon(Icons.search_rounded, color: PMCCColors.brandPurple, size: 20),
                   filled: true,
                   fillColor: isDark ? PMCCColors.darkCard : PMCCColors.cleanWhite,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   isDense: true,
-                  border: const OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(
+                  border: OutlineInputBorder(
+                    borderRadius: PMCCCorners.inputRadius,
+                    borderSide: const BorderSide(
                       color: PMCCColors.borderLight,
-                      width: 1.5,
+                      width: 1,
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.inputRadius,
                     borderSide: BorderSide(
                       color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                      width: 1.5,
+                      width: 1,
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(
-                      color: isDark ? PMCCColors.borderDarkEmphasis : PMCCColors.royalMagenta,
+                    borderRadius: PMCCCorners.inputRadius,
+                    borderSide: const BorderSide(
+                      color: PMCCColors.brandPurple,
                       width: 2.0,
                     ),
                   ),
@@ -175,13 +176,13 @@ class PrayerScreen extends ConsumerWidget {
                   return FilterChip(
                     label: Text(category),
                     selected: isSelected,
-                    selectedColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
+                    selectedColor: PMCCColors.brandPurple,
                     checkmarkColor: PMCCColors.cleanWhite,
                     backgroundColor: isDark ? PMCCColors.darkCard : PMCCColors.paleLavender,
-                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    shape: RoundedRectangleBorder(borderRadius: PMCCCorners.badgeRadius),
                     side: BorderSide(
                       color: isDark ? PMCCColors.borderDark : PMCCColors.borderLight,
-                      width: 1.5,
+                      width: 1,
                     ),
                     labelStyle: TextStyle(
                       fontSize: 12,
@@ -232,21 +233,21 @@ class PrayerScreen extends ConsumerWidget {
                           OutlinedButton.icon(
                             onPressed: () => _openSubmitSheet(context),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine,
+                              foregroundColor: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple,
                               side: BorderSide(
-                                color: isDark ? PMCCColors.softLavender : PMCCColors.deepAubergine,
+                                color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple,
                                 width: 1.5,
                               ),
-                              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                              shape: RoundedRectangleBorder(borderRadius: PMCCCorners.buttonRadius),
                             ),
                             icon: Icon(
                               Icons.add_rounded,
-                              color: isDark ? PMCCColors.softLavender : PMCCColors.deepAubergine,
+                              color: isDark ? PMCCColors.softLavender : PMCCColors.brandPurple,
                             ),
                             label: Text(
                               'Be the First to Ask for Prayer',
                               style: TextStyle(
-                                color: isDark ? PMCCColors.cleanWhite : PMCCColors.deepAubergine,
+                                color: isDark ? PMCCColors.cleanWhite : PMCCColors.brandPurple,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -276,7 +277,7 @@ class PrayerScreen extends ConsumerWidget {
           onPressed: () => _openSubmitSheet(context),
           backgroundColor: PMCCColors.warmGold,
           foregroundColor: PMCCColors.deepAubergine,
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+          shape: RoundedRectangleBorder(borderRadius: PMCCCorners.cardRadius),
           icon: const Icon(Icons.add_rounded, color: PMCCColors.deepAubergine),
           label: const Text(
             'Ask for Prayer',

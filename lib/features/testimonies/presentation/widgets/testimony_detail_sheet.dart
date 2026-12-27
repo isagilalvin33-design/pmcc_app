@@ -14,7 +14,7 @@ class TestimonyDetailSheet extends StatelessWidget {
 
   void _shareTestimony(BuildContext context) {
     final shareText = '''
-Miracle Testimony - PMCC 4th Watch
+Miracle Testimony - PMCC
 ${testimony.title}
 
 Testimony by: ${testimony.author} (${testimony.location})
@@ -22,7 +22,7 @@ Testimony by: ${testimony.author} (${testimony.location})
 "${testimony.story}"
 
 To God be the glory!
-Shared via PMCC 4th Watch Mobile App
+Shared via PMCC App
 ''';
     try {
       Share.share(shareText);
@@ -50,7 +50,7 @@ Shared via PMCC 4th Watch Mobile App
                 height: 4,
                 decoration: BoxDecoration(
                   color: Colors.grey.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.zero,
+                  borderRadius: PMCCCorners.badgeRadius,
                 ),
               ),
             ),
@@ -63,7 +63,7 @@ Shared via PMCC 4th Watch Mobile App
                     color: isDark
                         ? PMCCColors.royalMagenta.withValues(alpha: 0.3)
                         : PMCCColors.warmGold.withValues(alpha: 0.25),
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: PMCCCorners.badgeRadius,
                   ),
                   child: Text(
                     testimony.category.toUpperCase(),
@@ -130,8 +130,8 @@ Shared via PMCC 4th Watch Mobile App
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   backgroundColor: isDark ? PMCCColors.royalMagenta : PMCCColors.deepAubergine,
                   foregroundColor: PMCCColors.cleanWhite,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: PMCCCorners.buttonRadius,
                   ),
                 ),
                 icon: const Icon(Icons.share_rounded, size: 18, color: PMCCColors.cleanWhite),
